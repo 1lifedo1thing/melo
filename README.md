@@ -14,11 +14,7 @@ Spotify, YouTube Music and the music on your phone, in one native Android player
 [![Listening now](https://api.melo.aarushsagar.com/api/stats/live/badge.svg)](https://api.melo.aarushsagar.com/api/stats/live)
 [![License](https://img.shields.io/badge/license-GPL--3.0-8FE3BC?style=for-the-badge&labelColor=0B0B0C)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-join_us-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=0B0B0C)](https://discord.gg/h3Hzk4seXj)
-[![Featured on RepoHype](https://repohype.com/badge/aarush-io/melo.svg)](https://repohype.com/r/aarush-io/melo)
-
-<a href="https://trendshift.io/repositories/358544?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-358544" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/358544/daily?language=Kotlin" alt="aarush-io%2Fmelo | Trendshift" width="250" height="55"/></a>
-
-[**Download**](#download) · [**Screenshots**](#screenshots) · [**Features**](#features) · [**Support**](#support) · [**Credits**](#credits)
+[**Download**](#download) · [**Screenshots**](#screenshots) · [**Features**](#features) · [**Support**](#support) · [**Recognition**](#recognition) · [**Credits**](#credits)
 
 <br />
 
@@ -28,6 +24,42 @@ Spotify, YouTube Music and the music on your phone, in one native Android player
 
 > [!IMPORTANT]
 > Melo is an independent project. It is not affiliated with, endorsed by or connected to Spotify, YouTube or Google.
+
+---
+
+## Recognition
+
+<div align="center">
+
+[![Upstar · #1 Music Players of the Day](https://upstar.dev/badge/aarush-io/melo/day/music-players.svg)](https://upstar.dev/r/aarush-io/melo)
+[![Upstar · #3 Android of the Day](https://upstar.dev/badge/aarush-io/melo/day/android.svg)](https://upstar.dev/r/aarush-io/melo)
+<a href="https://trendshift.io/repositories/358544?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-358544" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/358544/daily?language=Kotlin" alt="aarush-io%2Fmelo | Trendshift" width="250" height="55"/></a>
+[![Featured on RepoHype](https://repohype.com/badge/aarush-io/melo.svg)](https://repohype.com/r/aarush-io/melo)
+[![Covered by The Audio File](https://img.shields.io/badge/Covered%20by-The%20Audio%20File-8FE3BC?style=for-the-badge&labelColor=0B0B0C)](https://audio-file.org/2026/11/22/melo-your-music-your-space/)
+
+</div>
+
+<details>
+<summary>More rankings and coverage</summary>
+
+**Rankings**
+
+- [#5 of 108 Music Players for the week](https://upstar.dev/t/music-players/week/2026-11-16)
+- [#14 Kotlin on Upstar](https://upstar.dev/r/aarush-io/melo)
+- [Live Upstar rankings](https://upstar.dev/r/aarush-io/melo)
+- [#18 among new Kotlin repositories (recorded placement)](https://top10earth.com/top-10/top-new-kotlin-repositories)
+
+**Coverage and listings**
+
+- [NotesDada](https://www.notesdada.com/2026/11/melo-android-music-player-free-open.html)
+- [OpenSourceAlternatives.to](https://www.opensourcealternatives.to/item/melo)
+- [FossShelf](https://www.fossshelf.com/tools/melo)
+- [Open Source Telegram channel](https://telemoon.app/channel/open_source_friend/posts)
+- [GH Trending Explorer](https://gh-trending.bintini.com/repo/aarush-io/melo)
+- [RepoRank](https://reporank.net/en/repo/aarush-io-melo.html)
+- [OSS Today Android listing](https://osstoday.dev/framework/android)
+
+</details>
 
 ---
 
