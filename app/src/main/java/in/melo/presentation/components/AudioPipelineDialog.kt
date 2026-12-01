@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
 package `in`.melo.presentation.components
 
 import android.content.Context
@@ -92,6 +100,8 @@ private const val STAGES = 5
 @Composable
 fun AudioPipelineDialog(onDismiss: () -> Unit) {
     val pipeline by AudioPipeline.current.collectAsStateWithLifecycle()
+    val output by `in`.melo.playback.AudioOutputStatus.current.collectAsStateWithLifecycle()
+    val bitPerfect by `in`.melo.playback.audio.bitperfect.BitPerfectOutput.status.collectAsStateWithLifecycle()
     val eq = EqualizerRuntime.manager
     val eqOn by eq.isEnabled.collectAsStateWithLifecycle()
     val eqPreset by eq.currentPresetName.collectAsStateWithLifecycle()
@@ -244,7 +254,7 @@ fun AudioPipelineDialog(onDismiss: () -> Unit) {
 
                         // 3. Whether the rate changes between the decoder and the AudioTrack.
                         val inRate = pipeline.decodedRateHz ?: pipeline.sampleRateHz
-                        val outRate = pipeline.trackRateHz
+                        val outRate = if (bitPerfect.active) bitPerfect.sampleRateHz else pipeline.trackRateHz
                         val inOut = "${inRate?.let(::rateText) ?: dash} → ${outRate?.let(::rateText) ?: dash}"
                         val resampleType = when {
                             inRate == null || outRate == null -> dash
@@ -272,6 +282,20 @@ fun AudioPipelineDialog(onDismiss: () -> Unit) {
                             )
                             AudioPipeline.Alteration.Resampled -> stringResource(R.string.pipeline_exact_resampled)
                             AudioPipeline.Alteration.Unknown -> stringResource(R.string.pipeline_exact_unknown)
+                        }
+                        // Every stage is bypassed on the bit-perfect output, so what is left to say is
+                        // whether the samples reached the DAC as integers, unchanged.
+                        val bitPerfectVerdict = when {
+                            !bitPerfect.active -> null
+                            bitPerfect.dacLimited -> stringResource(
+                                R.string.pipeline_bit_perfect_dac_limited,
+                                bitPerfect.sourceBits, rateText(bitPerfect.sourceRateHz), bitPerfect.deviceName.orEmpty(),
+                            )
+                            bitPerfect.exact && bitPerfect.verified ->
+                                stringResource(R.string.pipeline_bit_perfect_exact, bitPerfect.deviceName.orEmpty())
+                            // Android's mixer request cannot be read back, so it is not claimed as exact.
+                            bitPerfect.exact -> stringResource(R.string.pipeline_bit_perfect_unverified)
+                            else -> stringResource(R.string.pipeline_bit_perfect_inexact)
                         }
                         section(3, MeloIcons.GraphicEq, stringResource(R.string.pipeline_dsp)) {
                             PipelineRow(
@@ -308,6 +332,7 @@ fun AudioPipelineDialog(onDismiss: () -> Unit) {
                             PipelineRow(
                                 stringResource(R.string.pipeline_output_api),
                                 when {
+                                    bitPerfect.active -> bitPerfect.driver ?: dash
                                     pipeline.trackEncoding == null -> dash
                                     pipeline.offload -> "AudioTrack (offload)"
                                     pipeline.tunneling -> "AudioTrack (tunneled)"
@@ -315,7 +340,7 @@ fun AudioPipelineDialog(onDismiss: () -> Unit) {
                                 },
                                 colors.label, colors.secondaryLabel,
                             )
-                            PipelineRow(stringResource(R.string.pipeline_bit_exact), verdict, colors.label, colors.secondaryLabel)
+                            PipelineRow(stringResource(R.string.pipeline_bit_exact), bitPerfectVerdict ?: verdict, colors.label, colors.secondaryLabel)
                         }
 
                         // 5. Where it leaves, and Android's mixer after Melo.
@@ -336,17 +361,50 @@ fun AudioPipelineDialog(onDismiss: () -> Unit) {
                                     colors.label, colors.secondaryLabel,
                                 )
                             }
-                            PipelineRow("AudioTrack", trackText, colors.label, colors.secondaryLabel)
+                            if (bitPerfect.active) {
+                                PipelineRow(
+                                    stringResource(R.string.pipeline_output),
+                                    "PCM${bitPerfect.outputBits} / ${rateText(bitPerfect.sampleRateHz)}",
+                                    colors.label, colors.secondaryLabel,
+                                )
+                            } else {
+                                PipelineRow("AudioTrack", trackText, colors.label, colors.secondaryLabel)
+                            }
+                            val asked = stringResource(
+                                if (output.requestedPcmMode == `in`.melo.data.settings.OutputPcmMode.FLOAT_32) R.string.output_precision_float
+                                else R.string.output_precision_16
+                            )
+                            PipelineRow(stringResource(R.string.pipeline_precision), asked, colors.label, colors.secondaryLabel)
+                            if (output.floatFallback) {
+                                PipelineRow(
+                                    stringResource(R.string.pipeline_precision_used),
+                                    stringResource(
+                                        if (output.routeKind == `in`.melo.playback.AudioRouting.Kind.PHONE) R.string.pipeline_precision_capped_speaker
+                                        else R.string.pipeline_precision_capped_route
+                                    ),
+                                    colors.label, colors.secondaryLabel,
+                                )
+                            }
+                            output.bluetoothTelemetry?.takeIf { it.isConnected && it.hasNamedCodec }?.let { bt ->
+                                PipelineRow(stringResource(R.string.pipeline_bluetooth_codec), bt.formattedSummary(), colors.label, colors.secondaryLabel)
+                            }
                             PipelineRow(
                                 stringResource(R.string.pipeline_system_mixer),
-                                mixerRateHz?.let { "AudioFlinger ${rateText(it)}" } ?: dash, colors.label, colors.secondaryLabel,
+                                when {
+                                    bitPerfect.active && bitPerfect.dacLimited -> stringResource(R.string.pipeline_mixer_bypassed_dac_max)
+                                    bitPerfect.active -> stringResource(R.string.pipeline_mixer_bypassed)
+                                    else -> mixerRateHz?.let { "AudioFlinger ${rateText(it)}" } ?: dash
+                                },
+                                colors.label, colors.secondaryLabel,
                             )
-                            Text(
-                                stringResource(R.string.pipeline_mixer_note),
-                                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
-                                color = colors.secondaryLabel,
-                                modifier = Modifier.padding(top = 3.dp),
-                            )
+                            if (!bitPerfect.active) {
+                                Text(
+                                    stringResource(R.string.pipeline_mixer_note),
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
+                                    color = colors.secondaryLabel,
+                                    modifier = Modifier.padding(top = 3.dp),
+                                )
+                            }
                         }
                     }
                 }

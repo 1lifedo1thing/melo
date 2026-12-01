@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
 package `in`.melo.presentation.components
 
 import android.Manifest
@@ -28,13 +36,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -199,13 +206,12 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
 
     CompositionLocalProvider(LocalMeloDarkTheme provides true) {
         MaterialTheme(colorScheme = darkColorScheme(primary = MaterialTheme.colorScheme.primary)) {
-            ModalBottomSheet(
+            MeloBottomSheet(
                 onDismissRequest = onDismiss,
                 sheetState = sheetState,
                 containerColor = Color(0xFF1C1C1E),
                 contentColor = Color.White,
-                scrimColor = Color.Black.copy(alpha = 0.5f),
-                tonalElevation = 0.dp,
+                contentWindowInsets = { WindowInsets(0, 0, 0, 0) },
             ) {
                 Column(
                     Modifier
@@ -275,11 +281,7 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                         .semantics { contentDescription = cardDescription }
                     if (bitmap == null) {
                         Box(preview.background(Color.White.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(26.dp),
-                                strokeWidth = 2.5.dp,
-                                color = Color.White.copy(alpha = 0.75f),
-                            )
+                            MeloSpinner(modifier = Modifier.size(26.dp), color = Color.White.copy(alpha = 0.75f))
                         }
                     } else {
                         Box(preview, contentAlignment = Alignment.Center) {
@@ -410,11 +412,7 @@ private fun ExportSpinner() {
             .background(Color.Black.copy(alpha = 0.35f)),
         contentAlignment = Alignment.Center,
     ) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(26.dp),
-            strokeWidth = 2.5.dp,
-            color = Color.White.copy(alpha = 0.85f),
-        )
+        MeloSpinner(modifier = Modifier.size(26.dp), color = Color.White.copy(alpha = 0.85f))
     }
 }
 

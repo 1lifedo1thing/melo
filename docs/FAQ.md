@@ -14,7 +14,7 @@ From the [latest release](https://github.com/aarush-io/melo/releases/latest). Ea
 
 ## How do application updates work?
 
-Melo checks GitHub at startup. A newer release opens a dialog with release notes and a download button. Android confirms the installation. If you dismiss the dialog, the same release is offered again at the first startup at least 24 hours later. Settings → Check for updates checks immediately.
+Melo checks GitHub at startup. See [Application updates](UPDATES.md) for the details. A newer release opens a dialog with release notes and a download button. Android confirms the installation. If you dismiss the dialog, the same release is offered again at the first startup at least 24 hours later. Settings → Check for updates checks immediately.
 
 ## Does it work on x86 emulators or 32-bit phones?
 
@@ -24,9 +24,29 @@ Yes. Melo runs on every Android ABI: 64-bit and 32-bit ARM, x86 and x86_64.
 
 Enter the email address of your Spotify account, then the code Spotify emails you. If your Spotify account is linked to Google, "Sign in with Google" opens Google's page instead. Signing in with a password is also available. The session is kept encrypted on the device and restored at each launch. Settings → Spotify account → Sign out erases it.
 
-## Why no podcasts, audiobooks, videos or Canvas?
+## Does Melo have podcasts and audiobooks?
 
-Melo is for music only. Those items are filtered out of search, pages and the library.
+Yes. Podcasts from YouTube have their own tab, which you can show, hide or move with the navigation bar options in Settings → Appearance. Audiobooks are free public-domain books read by LibriVox volunteers; Melo remembers where you stopped in each one. Music search and pages stay free of podcast episodes.
+
+## What is Canvas?
+
+The short looping video some tracks have in place of their cover. Melo looks for it on Spotify, Apple Music, Tidal and a community index, and caches what it finds. Settings → Appearance turns animated artwork off, or keeps it off mobile data (the default).
+
+## What languages is Melo in?
+
+English, French, German, Spanish, Italian and Brazilian Portuguese. Melo follows the phone's language, or the one you choose in Settings → Language. Lyrics can be translated into the app's language or another one.
+
+## What are AutoMix, crossfade and bit-perfect output?
+
+Settings → Playback → Transitions offers a plain crossfade of a chosen length, or AutoMix, which analyses each track's beats and vocals and times every transition from the music itself. AutoMix downloads its two models (about 31 MB) the first time you turn it on; until then songs crossfade normally. With a USB DAC, Melo can send the audio to it unchanged, at the track's own sample rate, bypassing Android's mixer; the equalizer, normalization and transitions are then skipped.
+
+## What are add-ons?
+
+Add-ons are servers that offer extra catalogues, such as lossless sources, for search and playback. Add them in Settings → Add-ons with the address their author gives you. With download quality set to Lossless and Direct Source Stream on, downloads keep an add-on's file when one holds the track and allows downloads. Melo does not run or vouch for any add-on. To write one, see the [add-on developer guide](ADDONS.md).
+
+## Can I scrobble my listening?
+
+Yes. Settings → Scrobbling connects Last.fm, Libre.fm, ListenBrainz or sonosphere.fm. Scrobbles made offline are sent when the connection returns.
 
 ## Are my changes synced with the official app?
 

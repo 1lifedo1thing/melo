@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
 package `in`.melo.presentation.components.scoped
 
 import `in`.melo.presentation.components.MiniPlayerCorner
@@ -67,7 +75,9 @@ internal fun rememberSheetVisualState(
     isNavBarHidden: Boolean,
     isPlaying: Boolean,
     hasCurrentSong: Boolean,
-    swipeDismissProgress: Float
+    swipeDismissProgress: Float,
+    collapsedExtraStartPx: () -> Float = { 0f },
+    collapsedExtraEndPx: () -> Float = { 0f },
 ): SheetVisualState {
     // Compute in px to be read inside graphicsLayer (draw phase) — zero relayout per drag frame.
     val density = LocalDensity.current
@@ -239,7 +249,7 @@ internal fun rememberSheetVisualState(
             if (showPlayerContentArea) {
                 val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
                 val safeFraction = effectiveFraction.coerceIn(0f, 1f)
-                collapsedStateHorizontalPaddingPx * (1f - dialPanelWide(safeFraction))
+                (collapsedStateHorizontalPaddingPx + collapsedExtraStartPx()) * (1f - dialPanelWide(safeFraction))
             } else {
                 collapsedStateHorizontalPaddingPx
             }
@@ -256,7 +266,7 @@ internal fun rememberSheetVisualState(
             if (showPlayerContentArea) {
                 val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
                 val safeFraction = effectiveFraction.coerceIn(0f, 1f)
-                collapsedStateHorizontalPaddingPx * (1f - dialPanelWide(safeFraction))
+                (collapsedStateHorizontalPaddingPx + collapsedExtraEndPx()) * (1f - dialPanelWide(safeFraction))
             } else {
                 collapsedStateHorizontalPaddingPx
             }

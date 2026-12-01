@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
 package `in`.melo.presentation.components
 
 import androidx.compose.material3.MaterialTheme
@@ -152,7 +160,8 @@ internal fun BoxScope.UnifiedPlayerMiniAndFullLayers(
             val settings by playerViewModel.settings.collectAsStateWithLifecycle()
             CompositionLocalProvider(
                 LocalMaterialTheme provides if (settings.playerArtworkGradient) DarkColorScheme else albumColorScheme,
-            `in`.melo.presentation.components.player.LocalPlayerArtAccent provides albumColorScheme.primary,
+            `in`.melo.presentation.components.player.LocalPlayerArtAccent provides
+                (`in`.melo.presentation.components.player.rememberMeshPalette(currentSong?.albumArtUriString).accent ?: albumColorScheme.primary),
             ) {
                 val fullPlayerScale by remember(bottomSheetOpenFraction) {
                     // Keep the depth effect, but avoid aggressive full-screen rescaling on every frame.
@@ -314,7 +323,8 @@ internal fun UnifiedPlayerPrewarmLayer(
             .collectAsStateWithLifecycle()
         CompositionLocalProvider(
             LocalMaterialTheme provides if (settings.playerArtworkGradient) DarkColorScheme else albumColorScheme,
-            `in`.melo.presentation.components.player.LocalPlayerArtAccent provides albumColorScheme.primary,
+            `in`.melo.presentation.components.player.LocalPlayerArtAccent provides
+                (`in`.melo.presentation.components.player.rememberMeshPalette(currentSong?.albumArtUriString).accent ?: albumColorScheme.primary),
         ) {
             Box(
                 modifier = Modifier

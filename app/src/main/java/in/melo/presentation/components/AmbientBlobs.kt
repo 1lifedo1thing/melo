@@ -1,4 +1,12 @@
 /*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
+/*
  * Licensed under the GNU General Public License v3.0; see LICENSE.
  */
 package `in`.melo.presentation.components
@@ -187,8 +195,8 @@ private const val AMBIENT_STEP_MS = 80L
  * way down. A page's header rides up with it by [offsetPx] instead of sitting
  * over the content as a filled bar.
  */
-class ScrolledUnder internal constructor(private val fullAfterPx: Float) {
-    private var offset by mutableFloatStateOf(0f)
+class ScrolledUnder internal constructor(private val fullAfterPx: Float, initialOffsetPx: Float = 0f) {
+    private var offset by mutableFloatStateOf(initialOffsetPx)
     val offsetPx: Float get() = offset
     val fraction: Float get() = (-offset / fullAfterPx).coerceIn(0f, 1f)
 
@@ -206,10 +214,17 @@ class ScrolledUnder internal constructor(private val fullAfterPx: Float) {
     }
 }
 
+/**
+ * Kept with the page's saved state, like its scroll position, so a page come back to from one
+ * opened over it keeps its header where the scroll left it rather than over the content.
+ */
 @Composable
 fun rememberScrolledUnder(): ScrolledUnder {
     val px = with(androidx.compose.ui.platform.LocalDensity.current) { 24.dp.toPx() }
-    return remember(px) { ScrolledUnder(px) }
+    return androidx.compose.runtime.saveable.rememberSaveable(
+        px,
+        saver = androidx.compose.runtime.saveable.Saver(save = { it.offsetPx }, restore = { ScrolledUnder(px, it) }),
+    ) { ScrolledUnder(px) }
 }
 
 /**

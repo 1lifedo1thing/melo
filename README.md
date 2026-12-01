@@ -87,26 +87,33 @@ Spotify, YouTube Music and the music on your phone, in one native Android player
 - **Artist dial and Mixes.** The artists you play most, and mixes from Spotify and YouTube Music, a swipe away.
 - **I’m feeling lucky.** One tile that starts something you are likely to love.
 - **Explore and Podcasts.** Moods, genres and shows, with your listening history close by.
+- **Audiobooks.** Free public-domain books read by LibriVox volunteers, picked up where you stopped.
 
 ### Library and search
 - **One library.** Spotify, YouTube Music, your downloads and the files on your phone, together.
 - **Search everywhere at once**, or narrow it to a single source.
-- **Add-ons.** Lossless catalogues for search and playback, matched to the track you are playing.
+- **Add-ons.** Lossless catalogues for search, playback and downloads, matched to the track you are playing. Want to build one? See the [add-on developer guide](docs/ADDONS.md).
 
 ### Player
 - **Colour from the cover.** The player, and every page behind it if you like, takes its colours from the artwork.
-- **Lyrics, word by word.** Synced and immersive, and shareable as a still card or a video of the lines lighting up.
+- **Lyrics, word by word.** Synced and immersive, translatable, and shareable as a still card or a video of the lines lighting up.
 - **Canvas** loops behind the controls on songs that have one.
 - **A queue you can reorder**, with history, a sleep timer and shuffle that stays on if you want it to.
 - **Quality you choose.** Low, Normal, High or Lossless, set apart for Wi-Fi and mobile data.
+
+### Sound
+- **AutoMix.** Transitions timed and blended from each track's beats and vocals, or a plain crossfade of the length you choose.
+- **Bit-perfect output.** Send audio to a USB DAC unchanged, at each track's own sample rate.
 
 ### Make it yours
 - **Five app icons.** Mint, Ice Blue, Amethyst, Emerald and Monochrome. The splash screen opens in the colour you pick.
 - **Liquid Glass.** Adjust transparency, blur, saturation and tint, or switch to a solid style.
 - **Equalizer, volume normalization and gestures**, from swipe actions to the start tab.
 - **Discord presence.** Show what you are playing, with your choice of status, wording and buttons.
+- **Scrobbling** to Last.fm, Libre.fm, ListenBrainz and sonosphere.fm.
+- **Six languages.** English, French, German, Spanish, Italian and Brazilian Portuguese.
 
-And more: downloads, offline mode, Cast, backups, and updates from inside the app.
+And more: downloads, offline mode, Cast, Android Auto, home-screen widgets, backups, and updates from inside the app.
 
 <div align="center">
 <br />
@@ -145,7 +152,7 @@ UPI ID: `aarushhh@fam`
 
 ## Contribute
 
-Bug reports, device testing, documentation and code are all welcome. Start with the [contribution guide](CONTRIBUTING.md); to compile Melo yourself, see [building from source](docs/BUILDING.md). When reporting a bug, include your Melo version, Android version, device model and the steps to reproduce it. For security issues, see [SECURITY.md](SECURITY.md).
+Bug reports, device testing, documentation and code are all welcome. Start with the [contribution guide](CONTRIBUTING.md); to compile Melo yourself, see [building from source](docs/BUILDING.md); to write an add-on, see the [add-on developer guide](docs/ADDONS.md). When reporting a bug, include your Melo version, Android version, device model and the steps to reproduce it. For security issues, see [SECURITY.md](SECURITY.md).
 
 ---
 
@@ -164,6 +171,8 @@ Bug reports, device testing, documentation and code are all welcome. Start with 
 ## Credits
 
 - [BitChord](https://github.com/kushagrasinghx/BitChord) — inspiration and adapted features.
+- Mornye — bit-perfect USB and AAudio exclusive output (LGPL v3), built on [libusb](https://libusb.info) (LGPL v2.1) and [Oboe](https://github.com/google/oboe) (Apache 2.0).
+- Orchard by SFG545 and AutoMix by David Finnegan — AutoMix's audio engine (AGPL v3), with [Beat This!](https://github.com/CPJKU/beat_this), [open-unmix](https://github.com/sigsep/open-unmix-pytorch), [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) and [ONNX Runtime](https://onnxruntime.ai).
 - [Resona](https://github.com/code-saksham-hash/Resona) — YouTube Music integration.
 - [Kizzy](https://github.com/dead8309/Kizzy) — Discord Rich Presence.
 - [Doto](https://github.com/google/fonts/tree/main/ofl/doto) — wordmark font (SIL Open Font License).

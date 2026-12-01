@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
 package `in`.melo.presentation.components
 
 import `in`.melo.ui.theme.controlFill
@@ -27,7 +35,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -135,7 +142,8 @@ fun LibrarySortBottomSheet(
                 methodOptions.any { it.canFlipDirection }
             }
 
-            if (shouldShowDirectionToggle && resolvedSelectedOption != null) {
+            // Only a sort that can be flipped gets the direction card; a fixed one would show it greyed out.
+            if (shouldShowDirectionToggle && resolvedSelectedOption?.canFlipDirection == true) {
                 val directionLabel = when (selectedDirection) {
                     SortDirection.Descending -> stringResource(R.string.library_sort_descending)
                     SortDirection.Ascending -> stringResource(R.string.library_sort_ascending)
@@ -215,7 +223,7 @@ fun LibrarySortBottomSheet(
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
                             )
-                            RadioButton(
+                            MeloCheckmark(
                                 selected = isSelected,
                                 onClick = null
                             )
@@ -508,7 +516,7 @@ fun PlaylistSortBottomSheet(
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onSurface
                             )
-                            RadioButton(selected = isSelected, onClick = null)
+                            MeloCheckmark(selected = isSelected, onClick = null)
                         }
                     }
                 }

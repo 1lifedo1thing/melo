@@ -1,3 +1,11 @@
+/*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
 package `in`.melo.presentation.components
 
 import `in`.melo.R
@@ -118,7 +126,10 @@ fun UnifiedPlayerSheetV2(
     collapsedStateHorizontalPadding: Dp = 12.dp,
     navController: NavHostController,
     hideMiniPlayer: Boolean = false,
-    isNavBarHidden: Boolean = false
+    isNavBarHidden: Boolean = false,
+    /** Extra room at the collapsed mini player's start and end, read as it changes: the folded tab bar's. */
+    collapsedExtraStartPx: () -> Float = { 0f },
+    collapsedExtraEndPx: () -> Float = { 0f },
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -319,7 +330,9 @@ fun UnifiedPlayerSheetV2(
         isNavBarHidden = isNavBarHidden,
         isPlaying = infrequentPlayerState.isPlaying,
         hasCurrentSong = infrequentPlayerState.currentSong != null,
-        swipeDismissProgress = swipeDismissProgress
+        swipeDismissProgress = swipeDismissProgress,
+        collapsedExtraStartPx = collapsedExtraStartPx,
+        collapsedExtraEndPx = collapsedExtraEndPx,
     )
     val currentBottomPadding = sheetVisualState.currentBottomPadding
     val baseBottomPadding = sheetVisualState.baseBottomPadding
@@ -375,6 +388,16 @@ fun UnifiedPlayerSheetV2(
     )
 
     val hapticFeedback = LocalHapticFeedback.current
+    // The player growing to fill the screen gets its own rising triplet; the state it opens
+    // with (a reopened app) stays quiet.
+    val expandRhythm = `in`.melo.presentation.utils.rememberHaptics()
+    var lastSheetState by remember { mutableStateOf(currentSheetContentState) }
+    LaunchedEffect(currentSheetContentState) {
+        if (currentSheetContentState == PlayerSheetState.EXPANDED && lastSheetState != PlayerSheetState.EXPANDED) {
+            expandRhythm.play(`in`.melo.presentation.utils.Haptic.Expand)
+        }
+        lastSheetState = currentSheetContentState
+    }
     val swipeSettings by playerViewModel.settings.collectAsStateWithLifecycle()
     val miniSwipe = swipeSettings.miniPlayerSwipe
     val miniDismissGestureHandler = rememberMiniPlayerDismissGestureHandler(

@@ -1,4 +1,12 @@
 /*
+ * Copyright (C) 2026 Melo Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
+/*
  * The app's surface material: Glass, Frost or Solid.
  *
  * Built on the vendored Kyant0/backdrop in `in`.melo.ui.glass.backdrop: one
@@ -99,6 +107,12 @@ val LocalMeloSurface = staticCompositionLocalOf { MeloSurfaceOptions() }
 
 /** The pages, recorded so glass surfaces above them can blur and bend them. Null: not recorded. */
 val LocalAppBackdrop = compositionLocalOf<LayerBackdrop?> { null }
+
+/**
+ * What lies under the pages (the colour background), recorded for glass inside a page: a page
+ * can't sample itself, but its controls can still bend and blur the ground it is drawn on.
+ */
+val LocalPageGround = compositionLocalOf<LayerBackdrop?> { null }
 
 /**
  * The same recorded pages for menus, alerts and popup cards. Unlike [LocalAppBackdrop] it is
@@ -251,6 +265,7 @@ fun meloGlassFill(dark: Boolean, carriesText: Boolean = false): Color {
  */
 @Composable
 fun Modifier.meloLightGlass(shape: Shape, carriesText: Boolean = false): Modifier {
+    LocalPageGround.current?.let { ground -> return meloGlass(shape, carriesText, backdrop = ground) }
     val options = LocalMeloSurface.current
     val dark = isDark(null)
     val edge = surfaceEdgeColor(dark)
