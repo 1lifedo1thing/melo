@@ -179,7 +179,7 @@ fun LyricsMoreBottomSheet(
                         leadingContent = { Icon(imageVector = MeloIcons.Translate, contentDescription = null) },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(MeloLayout.CornerArtwork))
                             .background(itemBackgroundColor)
                             .clickable(enabled = !isTranslating) {
                                 onDismissRequest()

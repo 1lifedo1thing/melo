@@ -253,7 +253,7 @@ fun miniPlayerColor(): Color = barMaterialColor().copy(alpha = 1f)
 // Mini player metrics: 40dp art with 8dp corners, 12dp row padding, 40dp glyph
 // slots 8dp apart, a 32dp play glyph and 25dp skips.
 internal val MiniArtSize = 40.dp
-private val MiniArtShape = androidx.compose.foundation.shape.RoundedCornerShape(8.dp)
+private val MiniArtShape = androidx.compose.foundation.shape.RoundedCornerShape(MeloLayout.CornerArtwork)
 private val MiniArtGap = 10.dp
 internal val MiniRowPadding = 12.dp
 private val MiniGlyphSlot = 40.dp

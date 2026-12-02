@@ -49,7 +49,7 @@ import `in`.melo.data.AppIcon
 import `in`.melo.ui.theme.MeloLayout
 
 private val IconPreviewSize = 60.dp
-private val IconPreviewShape = RoundedCornerShape(16.dp)
+private val IconPreviewShape = RoundedCornerShape(MeloLayout.CornerTile)
 private val IconColumnWidth = 76.dp
 
 /** The home-screen icons side by side; tapping one puts it on the launcher straight away. */
@@ -94,7 +94,7 @@ private fun AppIconChoice(icon: AppIcon, selected: Boolean, onClick: () -> Unit)
         Box(
             modifier = Modifier
                 .size(IconPreviewSize + 8.dp)
-                .border(ring, ringColor, RoundedCornerShape(20.dp)),
+                .border(ring, ringColor, RoundedCornerShape(MeloLayout.CornerPanel)),
             contentAlignment = Alignment.Center,
         ) {
             Image(

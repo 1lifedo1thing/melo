@@ -435,7 +435,7 @@ private fun RichPresencePreview(
         )
         Row(horizontalArrangement = Arrangement.spacedBy(MeloLayout.Space3), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                Modifier.size(84.dp).clip(RoundedCornerShape(6.dp)).background(colors.surfaceContainerHighest),
+                Modifier.size(84.dp).clip(RoundedCornerShape(MeloLayout.CornerSmall)).background(colors.surfaceContainerHighest),
                 contentAlignment = Alignment.Center,
             ) {
                 val art = track?.artworkUrl
@@ -477,7 +477,7 @@ private fun RichPresencePreview(
         }
         buttons.forEach { (label, url) ->
             Box(
-                Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(RoundedCornerShape(8.dp))
+                Modifier.fillMaxWidth().heightIn(min = 36.dp).clip(RoundedCornerShape(MeloLayout.CornerArtwork))
                     .background(colors.outline.copy(alpha = 0.35f))
                     .clickable { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } },
                 contentAlignment = Alignment.Center,

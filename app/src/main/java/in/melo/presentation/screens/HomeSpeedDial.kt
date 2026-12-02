@@ -137,7 +137,7 @@ internal const val SPEED_DIAL_MAX_PAGES = 3
 /** The page's 16dp gutters, 8dp between tiles, 10dp corners. */
 private val SPEED_DIAL_GAP = 8.dp
 private val SPEED_DIAL_EDGE = 16.dp
-private val SPEED_DIAL_SHAPE = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
+private val SPEED_DIAL_SHAPE = androidx.compose.foundation.shape.RoundedCornerShape(MeloLayout.CornerControl)
 /** A short page shrinks the square tiles, to no less than this much of a third of the width. */
 private const val SPEED_DIAL_MIN_SCALE = 0.8f
 /** The page dots' row under the grid: 10dp over a 16dp row. */
@@ -486,7 +486,7 @@ private fun SpeedDialMoreHint(onClick: () -> Unit, modifier: Modifier = Modifier
         modifier
             .padding(top = 4.dp)
             .size(width = 56.dp, height = 22.dp)
-            .clip(RoundedCornerShape(11.dp))
+            .clip(RoundedCornerShape(MeloLayout.CornerControl))
             .clickable(role = Role.Button, onClickLabel = label, onClick = onClick)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,

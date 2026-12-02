@@ -147,6 +147,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import `in`.melo.presentation.components.subcomps.PlayingEqIcon
 import `in`.melo.utils.MultiLangRomanizer
 import `in`.melo.ui.theme.MeloLayout
+import `in`.melo.ui.theme.MeloTextSize
 
 internal data class LyricsSheetColors(
     val container: Color,
@@ -549,13 +550,13 @@ fun LyricsSheet(
     
     // Large, heavy lines: the lyrics are the screen, not a caption on it.
     val syncedTextStyle = lyricsTextStyle.copy(
-        fontSize = 34.sp * fontScale,
+        fontSize = MeloTextSize.Display * fontScale,
         lineHeight = 41.sp * fontScale,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (-0.3).sp,
     )
     val plainTextStyle = lyricsTextStyle.copy(
-        fontSize = 30.sp,
+        fontSize = MeloTextSize.LyricLine,
         lineHeight = 38.sp,
         fontWeight = FontWeight.ExtraBold,
         letterSpacing = (-0.3).sp,
@@ -913,7 +914,7 @@ fun LyricsSheet(
                                         showRomanization = if (hasRomanizedLyrics) showLyricsRomanization else true,
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(10.dp))
+                                            .clip(RoundedCornerShape(MeloLayout.CornerControl))
                                             .background(contentColor.copy(alpha = if (picked) 0.14f else 0f))
                                             .combinedClickable(
                                                 onClick = { if (picker.picking) picker.toggle(index) },

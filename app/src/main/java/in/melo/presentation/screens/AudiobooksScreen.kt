@@ -103,6 +103,7 @@ fun AudiobooksScreen(
     tabPadding: androidx.compose.foundation.layout.PaddingValues = PaddingValues(),
 ) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val bookmarks by remember { AudiobookProgress.bookmarks(context) }.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     val term = query.trim()
@@ -227,7 +228,7 @@ fun AudiobooksScreen(
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
                                 } catch (_: Exception) {
-                                    model.ui.sendToast(context.getString(R.string.audiobooks_error_body))
+                                    model.ui.sendToast(resources.getString(R.string.audiobooks_error_body))
                                 } finally {
                                     loadingMore = false
                                 }

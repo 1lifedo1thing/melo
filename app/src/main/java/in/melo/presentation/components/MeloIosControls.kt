@@ -231,7 +231,7 @@ fun MeloFilledButton(
 // Text field
 // ---------------------------------------------------------------------------------------------
 
-private val FieldShape = RoundedCornerShape(12.dp)
+private val FieldShape = RoundedCornerShape(MeloLayout.CornerCard)
 
 /**
  * A text field as iOS draws one: a grey rounded fill with the text in it, the [label] as a
@@ -709,7 +709,7 @@ fun MeloSnackbar(data: SnackbarData, modifier: Modifier = Modifier) {
     val dark = colors.surface.luminance() < 0.5f
     val card = if (dark) Color(0xFF2C2C2E) else Color.White
     val ink = if (dark) Color.White else Color.Black
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(MeloLayout.CornerGroup)
     Row(
         modifier
             .padding(horizontal = MeloLayout.PageGutter, vertical = MeloLayout.Space2)

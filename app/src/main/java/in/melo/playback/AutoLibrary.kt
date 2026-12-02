@@ -261,7 +261,7 @@ internal class AutoLibrary(private val context: Context, private val scope: Coro
                 (shown[parent] ?: tracksOf(parent)).firstOrNull { it.id == id }?.let { trackItem(parent, it) }
             }
         }
-        if (item != null) LibraryResult.ofItem(item, null) else LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE)
+        if (item != null) LibraryResult.ofItem(item, null) else LibraryResult.ofError(androidx.media3.session.SessionError.ERROR_BAD_VALUE)
     }
 
     override fun onSearch(

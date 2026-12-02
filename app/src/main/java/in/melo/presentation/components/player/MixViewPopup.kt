@@ -106,8 +106,10 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import `in`.melo.ui.theme.MeloLayout
+import `in`.melo.ui.theme.MeloTextSize
 
-private val PopupShape = RoundedCornerShape(24.dp)
+private val PopupShape = RoundedCornerShape(MeloLayout.CornerPopup)
 private val ScrimColor = Color.Black.copy(alpha = 0.6f)
 private val PopupColor = Color(0xFF0D0D0D)
 private val PopupMaxWidth = 480.dp
@@ -285,7 +287,7 @@ private fun skeletonBrush(width: Float, sweep: Float): Brush {
 
 /** A placeholder block, the sweep read in draw so it never recomposes the card. */
 @Composable
-private fun SkeletonBlock(sweep: State<Float>, modifier: Modifier, shape: Shape = RoundedCornerShape(4.dp)) {
+private fun SkeletonBlock(sweep: State<Float>, modifier: Modifier, shape: Shape = RoundedCornerShape(MeloLayout.CornerTiny)) {
     Box(
         modifier
             .clip(shape)
@@ -302,7 +304,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (unknown) {
-            SkeletonBlock(sweep, Modifier.size(46.dp), RoundedCornerShape(6.dp))
+            SkeletonBlock(sweep, Modifier.size(46.dp), RoundedCornerShape(MeloLayout.CornerSmall))
         } else {
             AsyncImage(
                 model = deck.artworkUrl,
@@ -310,7 +312,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(46.dp)
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(MeloLayout.CornerSmall))
                     .background(Color.White.copy(alpha = 0.08f)),
             )
         }
@@ -324,7 +326,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
                 Text(
                     text = deck.title,
                     color = Color.White,
-                    fontSize = 16.sp,
+                    fontSize = MeloTextSize.BodyLarge,
                     fontWeight = FontWeight.SemiBold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -333,7 +335,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
                 Text(
                     text = deck.artist,
                     color = SecondaryText,
-                    fontSize = 13.sp,
+                    fontSize = MeloTextSize.Label,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -353,7 +355,7 @@ private fun DeckHeader(deck: MixDeck, sweep: State<Float>, modifier: Modifier = 
                         Text(
                             text = formatDeckDuration(deck.durationMs),
                             color = SecondaryText,
-                            fontSize = 13.sp,
+                            fontSize = MeloTextSize.Label,
                         )
                     }
                 }
@@ -372,7 +374,7 @@ private fun DeckNumbers(deck: MixDeck) {
             Text(
                 text = stringResource(R.string.mix_view_bpm, deck.bpm.roundToInt()),
                 color = Color.White,
-                fontSize = 13.sp,
+                fontSize = MeloTextSize.Label,
                 fontWeight = FontWeight.Medium,
             )
             Spacer(Modifier.height(5.dp))
@@ -382,10 +384,10 @@ private fun DeckNumbers(deck: MixDeck) {
                 Text(
                     text = camelot.code,
                     color = Color(0xFF151515),
-                    fontSize = 11.sp,
+                    fontSize = MeloTextSize.Badge,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(MeloLayout.CornerTiny))
                         .background(camelot.color)
                         .padding(horizontal = 5.dp, vertical = 1.dp),
                 )
@@ -394,7 +396,7 @@ private fun DeckNumbers(deck: MixDeck) {
             Text(
                 text = formatDeckDuration(deck.durationMs),
                 color = SecondaryText,
-                fontSize = 13.sp,
+                fontSize = MeloTextSize.Label,
             )
         }
     }
@@ -420,7 +422,7 @@ private fun MixDecks(view: MixTransitionView, progress: State<Float>, live: Bool
                 .offset(x = panelStart, y = 0.dp)
                 .width(panelWidth)
                 .height(DecksHeight - 20.dp)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(MeloLayout.CornerRow))
                 .background(PanelColor.copy(alpha = 0.85f)),
         )
         Canvas(Modifier.fillMaxSize()) {
@@ -445,7 +447,7 @@ private fun MixDecks(view: MixTransitionView, progress: State<Float>, live: Bool
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .offset(x = width * ((BoxStart + BoxEnd) / 2f) - width / 2)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(MeloLayout.CornerRow))
                 .background(ChipColor)
                 .padding(horizontal = 12.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -463,7 +465,7 @@ private fun MixDecks(view: MixTransitionView, progress: State<Float>, live: Bool
                         else -> stringResource(R.string.mix_view_bars, bars)
                     },
                     color = Color.White,
-                    fontSize = 13.sp,
+                    fontSize = MeloTextSize.Label,
                     fontWeight = FontWeight.Medium,
                 )
             }

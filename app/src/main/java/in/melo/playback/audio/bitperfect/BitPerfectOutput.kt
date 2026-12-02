@@ -121,7 +121,7 @@ internal object BitPerfectOutput {
         val attached = when (BitPerfectSettings.bitPerfectMode.value) {
             BitPerfectMode.OFF -> false
             BitPerfectMode.USB_ANDROID ->
-                Build.VERSION.SDK_INT >= 34 && audio?.let(MixerTransport::usbDevice) != null
+                Build.VERSION.SDK_INT >= 34 && audio?.let(::usbOutputDevice) != null
             // Android's own driver lets go of the DAC while this one streams,
             // so it is looked for as a USB device, not an audio output.
             BitPerfectMode.USB_DIRECT ->
@@ -211,7 +211,7 @@ internal object BitPerfectOutput {
             return false
         }
         val usbOutput = context.getSystemService(AudioManager::class.java)
-            ?.let(MixerTransport::usbDevice) != null
+            ?.let(::usbOutputDevice) != null
         if (usbOutput) directReleasedAtMs = 0L
         return !usbOutput
     }
@@ -228,7 +228,7 @@ internal object BitPerfectOutput {
             BitPerfectMode.OFF -> false
             BitPerfectMode.USB_ANDROID -> {
                 if (Build.VERSION.SDK_INT < 34) return false
-                val device = MixerTransport.usbDevice(manager) ?: return false
+                val device = usbOutputDevice(manager) ?: return false
                 if (failures.contains(failureScope(mode, device.id), key(mode, device.id, sampleRate, channels, sourceBits))) {
                     return false
                 }
@@ -354,7 +354,7 @@ internal object BitPerfectOutput {
         val mode = BitPerfectSettings.bitPerfectMode.value
         val deviceId = when (mode) {
             BitPerfectMode.USB_ANDROID ->
-                context.getSystemService(AudioManager::class.java)?.let(MixerTransport::usbDevice)?.id ?: NO_DEVICE
+                context.getSystemService(AudioManager::class.java)?.let(::usbOutputDevice)?.id ?: NO_DEVICE
             BitPerfectMode.USB_DIRECT ->
                 UsbDirectDevices.manager(context)?.let(UsbDirectDevices::audioDevice)?.deviceId ?: NO_DEVICE
             else -> NO_DEVICE

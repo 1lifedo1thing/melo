@@ -81,6 +81,26 @@ val Typography = Typography(
     labelSmall = sans(11, 13, FontWeight.SemiBold, 0.1f),
 )
 
+/**
+ * Font sizes for text that sets its size apart from a [Typography] role, such as a style
+ * copied with a new size or text drawn into a share card. Each matches a role's size
+ * where one exists.
+ */
+object MeloTextSize {
+    val Badge = 11.sp
+    val BadgeLarge = 11.5.sp
+    val Caption = 12.sp
+    val CaptionLarge = 12.5.sp
+    val Label = 13.sp
+    val Body = 14.sp
+    val Emphasis = 15.sp
+    val BodyLarge = 16.sp
+    val Title = 17.sp
+    val Heading = 20.sp
+    val LyricLine = 30.sp
+    val Display = 34.sp
+}
+
 val ExpTitleTypography = Typography.copy(
     displayLarge = Typography.displayLarge,
     displayMedium = Typography.displayMedium,

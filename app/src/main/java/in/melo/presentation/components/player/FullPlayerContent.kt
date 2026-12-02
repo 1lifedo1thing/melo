@@ -130,6 +130,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.withContext
+import `in`.melo.ui.theme.MeloTextSize
 
 internal const val PREVIOUS_TRACK_RESTART_THRESHOLD_MS = 10_000L
 internal const val SKIP_COMMAND_GUARD_MS = 96L
@@ -940,8 +941,8 @@ fun FullPlayerContent(
             artistStyle = playerArtistStyle(),
             titleInk = playerOnBaseColor,
             artistInk = playerOnBaseColor.copy(alpha = PLAYER_ARTIST_INK_ALPHA),
-            headerTitleStyle = TextStyle(fontSize = 17.sp, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold),
-            headerArtistStyle = TextStyle(fontSize = 15.sp, lineHeight = 19.sp),
+            headerTitleStyle = TextStyle(fontSize = MeloTextSize.Title, lineHeight = 21.sp, fontWeight = FontWeight.SemiBold),
+            headerArtistStyle = TextStyle(fontSize = MeloTextSize.Emphasis, lineHeight = 19.sp),
             headerInk = lyricsInk,
             headerArtistInk = lyricsInk.copy(alpha = 0.62f),
         )

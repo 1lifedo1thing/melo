@@ -87,6 +87,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import `in`.melo.ui.theme.MeloLayout
+import `in`.melo.ui.theme.MeloTextSize
 
 private val LOGO_KEY = booleanPreferencesKey("lyrics_card_logo")
 
@@ -227,14 +229,14 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(
                             stringResource(R.string.lyrics_share_title),
-                            fontSize = 20.sp,
+                            fontSize = MeloTextSize.Heading,
                             fontWeight = FontWeight.Bold,
                             color = Color.White,
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             stringResource(R.string.lyrics_share_description),
-                            fontSize = 14.sp,
+                            fontSize = MeloTextSize.Body,
                             color = Color.White.copy(alpha = 0.7f),
                             textAlign = TextAlign.Center,
                         )
@@ -277,7 +279,7 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                         .wrapContentWidth()
                         .height(previewH)
                         .aspectRatio(ratio, matchHeightConstraintsFirst = true)
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(MeloLayout.CornerGroup))
                         .semantics { contentDescription = cardDescription }
                     if (bitmap == null) {
                         Box(preview.background(Color.White.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
@@ -308,7 +310,7 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                     Row(
                         Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
+                            .clip(RoundedCornerShape(MeloLayout.CornerRow))
                             .background(PlainFill)
                             .toggleable(
                                 value = showLogo,
@@ -321,7 +323,7 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                     ) {
                         Text(
                             stringResource(R.string.lyrics_share_show_logo),
-                            fontSize = 16.sp,
+                            fontSize = MeloTextSize.BodyLarge,
                             color = Color.White,
                             modifier = Modifier.weight(1f),
                         )
@@ -332,7 +334,7 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                     if (failed) {
                         Text(
                             stringResource(R.string.lyrics_share_failed),
-                            fontSize = 13.sp,
+                            fontSize = MeloTextSize.Label,
                             color = Color(0xFFFF6961),
                             textAlign = TextAlign.Center,
                         )
@@ -382,7 +384,7 @@ internal fun LyricsShareSheet(request: LyricsShareRequest, onDismiss: () -> Unit
                     if (exporting) {
                         Text(
                             stringResource(R.string.lyrics_share_rendering),
-                            fontSize = 12.sp,
+                            fontSize = MeloTextSize.Caption,
                             color = Color.White.copy(alpha = 0.5f),
                         )
                     }
@@ -408,7 +410,7 @@ private fun ExportSpinner() {
     Box(
         modifier = Modifier
             .size(52.dp)
-            .clip(RoundedCornerShape(26.dp))
+            .clip(RoundedCornerShape(MeloLayout.CornerMenu))
             .background(Color.Black.copy(alpha = 0.35f)),
         contentAlignment = Alignment.Center,
     ) {

@@ -76,6 +76,7 @@ import `in`.melo.presentation.components.MeloTextField
 @Composable
 internal fun AddonsSettings(model: MeloModel, navController: NavHostController) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val store = remember { AddonStore.get(context) }
     val addons by store.addons.collectAsStateWithLifecycle()
     val settings by model.ui.settings.collectAsStateWithLifecycle()
@@ -89,13 +90,13 @@ internal fun AddonsSettings(model: MeloModel, navController: NavHostController) 
     val anyEnabled = addons.any { it.enabled } || settings.jioSaavn
 
     fun check(config: AddonConfig) {
-        checks[config.id] = context.getString(R.string.addons_checking)
+        checks[config.id] = resources.getString(R.string.addons_checking)
         scope.launch {
             val result = withContext(Dispatchers.IO) { store.identify(config.url) }
             result.onSuccess { store.refresh(config.id, it) }
             checks[config.id] = result.fold(
-                { context.getString(R.string.addons_check_ok) },
-                { context.getString(addonProblemText(it)) },
+                { resources.getString(R.string.addons_check_ok) },
+                { resources.getString(addonProblemText(it)) },
             )
         }
     }
@@ -127,7 +128,7 @@ internal fun AddonsSettings(model: MeloModel, navController: NavHostController) 
                     valueRange = 1f..15f,
                     steps = 13,
                     onValueChange = { v -> model.ui.updateSettings { it.copy(addonLengthToleranceSec = v.toInt().coerceIn(1, 15)) } },
-                    valueText = { context.getString(R.string.addons_tolerance_value, it.toInt()) },
+                    valueText = { resources.getString(R.string.addons_tolerance_value, it.toInt()) },
                 )
             }
         }
@@ -180,7 +181,7 @@ internal fun AddonsSettings(model: MeloModel, navController: NavHostController) 
 
     if (adding) AddAddonDialog(store, onDismiss = { adding = false }, onAdded = { config ->
         adding = false
-        Toast.makeText(context, context.getString(R.string.addons_added, config.name), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, resources.getString(R.string.addons_added, config.name), Toast.LENGTH_SHORT).show()
     })
 
     val managed = addons.firstOrNull { it.id == managing }
@@ -368,6 +369,7 @@ private const val SWAP_THRESHOLD = 0.6f
 @Composable
 private fun AddAddonDialog(store: AddonStore, onDismiss: () -> Unit, onAdded: (AddonConfig) -> Unit) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     var url by remember { mutableStateOf("") }
     var working by remember { mutableStateOf(false) }
@@ -376,14 +378,14 @@ private fun AddAddonDialog(store: AddonStore, onDismiss: () -> Unit, onAdded: (A
     fun submit() {
         val entered = url.trim()
         if (entered.isEmpty() || working) return
-        if (store.hasUrl(entered)) { error = context.getString(R.string.addons_duplicate); return }
+        if (store.hasUrl(entered)) { error = resources.getString(R.string.addons_duplicate); return }
         working = true
         error = null
         scope.launch {
             val result = withContext(Dispatchers.IO) { store.identify(entered) }
             working = false
             result.onSuccess { manifest -> onAdded(store.add(entered, manifest)) }
-                .onFailure { error = context.getString(addonProblemText(it)) }
+                .onFailure { error = resources.getString(addonProblemText(it)) }
         }
     }
 

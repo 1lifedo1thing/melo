@@ -244,7 +244,7 @@ class BluetoothAudioTracker(private val context: Context) {
 
             val deviceName = try {
                 @SuppressLint("MissingPermission")
-                activeDevice.name ?: activeDevice.alias ?: "Bluetooth Device"
+                activeDevice.name ?: activeDevice.aliasOrNull() ?: "Bluetooth Device"
             } catch (_: Throwable) {
                 "Bluetooth Device"
             }
@@ -288,7 +288,7 @@ class BluetoothAudioTracker(private val context: Context) {
             }
             try {
                 @SuppressLint("MissingPermission")
-                device?.name ?: device?.alias ?: _telemetry.value.deviceName ?: "Bluetooth Device"
+                device?.name ?: device?.aliasOrNull() ?: _telemetry.value.deviceName ?: "Bluetooth Device"
             } catch (_: Throwable) {
                 _telemetry.value.deviceName ?: "Bluetooth Device"
             }
@@ -510,3 +510,8 @@ class BluetoothAudioTracker(private val context: Context) {
         }
     }
 }
+
+/** The user's name for the device, which Android keeps from API 30. */
+@SuppressLint("MissingPermission")
+private fun BluetoothDevice.aliasOrNull(): String? =
+    if (android.os.Build.VERSION.SDK_INT >= 30) alias else null

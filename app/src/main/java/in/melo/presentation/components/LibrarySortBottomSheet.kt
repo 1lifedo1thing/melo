@@ -13,7 +13,6 @@ import `in`.melo.ui.theme.selectedFill
 import `in`.melo.ui.glass.MeloSwitch
 import `in`.melo.presentation.icons.MeloIcons
 import `in`.melo.ui.theme.MeloAlpha
-import androidx.compose.animation.animateColor
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.Spring
@@ -290,34 +289,17 @@ private fun LibrarySheetSortDirectionCard(
         targetState = isDescending,
         label = "sortDirectionTransition"
     )
-    val containerColor by transition.animateColor(
-        transitionSpec = {
-            spring(
-                dampingRatio = 0.82f,
-                stiffness = Spring.StiffnessMediumLow
-            )
-        },
+    // The colours follow whether the card is enabled, not the sort direction.
+    val containerColor by animateColorAsState(
+        targetValue = if (enabled) MaterialTheme.colorScheme.selectedFill else MaterialTheme.colorScheme.controlFill,
+        animationSpec = spring(dampingRatio = 0.82f, stiffness = Spring.StiffnessMediumLow),
         label = "sortDirectionContainerColor"
-    ) { descending ->
-        when {
-            !enabled -> MaterialTheme.colorScheme.controlFill
-            else -> MaterialTheme.colorScheme.selectedFill
-        }
-    }
-    val contentColor by transition.animateColor(
-        transitionSpec = {
-            spring(
-                dampingRatio = 0.86f,
-                stiffness = Spring.StiffnessMediumLow
-            )
-        },
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+        animationSpec = spring(dampingRatio = 0.86f, stiffness = Spring.StiffnessMediumLow),
         label = "sortDirectionContentColor"
-    ) { descending ->
-        when {
-            !enabled -> MaterialTheme.colorScheme.onSurfaceVariant
-            else -> MaterialTheme.colorScheme.onSurface
-        }
-    }
+    )
     val iconContainerColor by animateColorAsState(
         targetValue = contentColor.copy(alpha = if (enabled) 0.16f else 0.1f),
         label = "sortDirectionIconContainerColor"

@@ -253,7 +253,7 @@ private fun ReleaseCard(
                         CardPhase.Failed -> R.string.update_failed_title
                         CardPhase.Notes -> R.string.update_eyebrow_updated
                     },
-                ).uppercase(Locale.getDefault()),
+                ).uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
                 color = accent,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
@@ -400,7 +400,7 @@ private fun CommunityCard(onJoin: () -> Unit, onDismiss: () -> Unit) {
             }
             Spacer(Modifier.height(22.dp))
             Text(
-                text = stringResource(R.string.community_invite_eyebrow).uppercase(Locale.getDefault()),
+                text = stringResource(R.string.community_invite_eyebrow).uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
                 color = if (LocalMeloDarkTheme.current) Color(0xFF9AA2FF) else DiscordBlurple,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
@@ -470,7 +470,7 @@ private fun NotesList(blocks: List<NoteBlock>, accent: Color, colors: MeloMenuCo
         blocks.forEachIndexed { index, block ->
             when (block) {
                 is NoteBlock.Heading -> Text(
-                    text = block.text.uppercase(Locale.getDefault()),
+                    text = block.text.uppercase(androidx.compose.ui.platform.LocalConfiguration.current.locales[0]),
                     color = colors.secondaryLabel,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,

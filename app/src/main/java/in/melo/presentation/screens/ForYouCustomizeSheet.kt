@@ -79,8 +79,8 @@ internal data class ForYouSectionEntry(
     val shown: Boolean,
 )
 
-private val GroupShape = RoundedCornerShape(18.dp)
-private val ThumbShape = RoundedCornerShape(10.dp)
+private val GroupShape = RoundedCornerShape(MeloLayout.CornerGroup)
+private val ThumbShape = RoundedCornerShape(MeloLayout.CornerControl)
 private val RemoveRed = Color(0xFFFF3B30)
 private val AddGreen = Color(0xFF34C759)
 

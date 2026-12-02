@@ -73,6 +73,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 import kotlin.math.abs
 import kotlin.math.roundToLong
+import `in`.melo.ui.theme.MeloLayout
+import `in`.melo.ui.theme.MeloTextSize
 
 // The lyrics screen's chrome: the now-playing header along the top, and the
 // scrubber, transport and mode switch along the bottom. Drawn in one ink over
@@ -118,7 +120,7 @@ internal fun LyricsHeader(
             }
             Row(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(MeloLayout.CornerRow))
                     .clickable(
                         onClickLabel = stringResource(R.string.lyrics_return_to_player),
                         role = Role.Button,
@@ -141,7 +143,7 @@ internal fun LyricsHeader(
                     Text(
                         text = shown.title,
                         color = ink,
-                        fontSize = 17.sp,
+                        fontSize = MeloTextSize.Title,
                         lineHeight = 21.sp,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
@@ -152,7 +154,7 @@ internal fun LyricsHeader(
                         Text(
                             text = shown.displayArtist,
                             color = ink.copy(alpha = 0.62f),
-                            fontSize = 15.sp,
+                            fontSize = MeloTextSize.Emphasis,
                             lineHeight = 19.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -317,7 +319,7 @@ internal fun LyricsScrubber(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             val timeStyle = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 12.sp,
+                fontSize = MeloTextSize.Caption,
                 fontWeight = FontWeight.Medium,
                 fontFeatureSettings = "tnum",
             )

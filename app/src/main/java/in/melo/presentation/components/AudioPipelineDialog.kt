@@ -86,6 +86,7 @@ import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
+import `in`.melo.ui.theme.MeloTextSize
 
 private const val STAGES = 5
 
@@ -400,7 +401,7 @@ fun AudioPipelineDialog(onDismiss: () -> Unit) {
                             if (!bitPerfect.active) {
                                 Text(
                                     stringResource(R.string.pipeline_mixer_note),
-                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 14.sp),
+                                    style = MaterialTheme.typography.bodySmall.copy(fontSize = MeloTextSize.Badge, lineHeight = 14.sp),
                                     color = colors.secondaryLabel,
                                     modifier = Modifier.padding(top = 3.dp),
                                 )
@@ -654,7 +655,7 @@ private fun PipelineSection(
             Text(
                 title.uppercase(),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 11.5.sp, fontWeight = FontWeight.W600, letterSpacing = 0.5.sp,
+                    fontSize = MeloTextSize.BadgeLarge, fontWeight = FontWeight.W600, letterSpacing = 0.5.sp,
                 ),
                 color = ink,
                 modifier = Modifier
@@ -674,7 +675,7 @@ private fun PipelineRow(label: String, value: String, ink: Color, secondary: Col
             withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = ink)) { append("$label: ") }
             withStyle(SpanStyle(fontWeight = FontWeight.Normal, color = secondary)) { append(value) }
         },
-        style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.5.sp, lineHeight = 17.sp),
+        style = MaterialTheme.typography.bodySmall.copy(fontSize = MeloTextSize.CaptionLarge, lineHeight = 17.sp),
         modifier = Modifier.fillMaxWidth().padding(vertical = 1.dp),
     )
 }

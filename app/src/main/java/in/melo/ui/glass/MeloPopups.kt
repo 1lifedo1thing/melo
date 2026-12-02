@@ -90,6 +90,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.roundToInt
+import `in`.melo.ui.theme.MeloLayout
+import `in`.melo.ui.theme.MeloTextSize
 
 /**
  * A menu panel's colours: a charcoal or frost slab with its own label greys,
@@ -139,8 +141,8 @@ private val MenuBlur = 14.dp
 private val AlertBlur = 18.dp
 
 /** A menu's silhouette, and an alert's. */
-val MeloMenuShape = RoundedCornerShape(26.dp)
-val MeloAlertShape = RoundedCornerShape(28.dp)
+val MeloMenuShape = RoundedCornerShape(MeloLayout.CornerMenu)
+val MeloAlertShape = RoundedCornerShape(MeloLayout.CornerSheet)
 
 private val MenuMinWidth = 220.dp
 private val MenuMaxWidth = 280.dp
@@ -462,7 +464,7 @@ fun MeloAlertDialog(
                 CompositionLocalProvider(
                     LocalContentColor provides titleContentColor.orElse(colors.label),
                     LocalTextStyle provides MaterialTheme.typography.bodyLarge.copy(
-                        fontSize = 17.sp,
+                        fontSize = MeloTextSize.Title,
                         lineHeight = 22.sp,
                         fontWeight = FontWeight.SemiBold,
                         textAlign = TextAlign.Center,
@@ -477,7 +479,7 @@ fun MeloAlertDialog(
             if (text != null) {
                 CompositionLocalProvider(
                     LocalContentColor provides textContentColor.orElse(colors.secondaryLabel),
-                    LocalTextStyle provides MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp),
+                    LocalTextStyle provides MaterialTheme.typography.bodyMedium.copy(fontSize = MeloTextSize.Emphasis, lineHeight = 20.sp),
                 ) {
                     Box(Modifier.weight(1f, fill = false).fillMaxWidth()) { text() }
                 }
