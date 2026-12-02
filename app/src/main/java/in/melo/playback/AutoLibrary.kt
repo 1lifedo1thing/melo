@@ -428,7 +428,14 @@ internal class AutoLibrary(private val context: Context, private val scope: Coro
 
     private fun downloadedIds(): Set<String> = runCatching { downloads().mapTo(HashSet(), Music::id) }.getOrDefault(emptySet())
 
-    private fun library() = runCatching { catalog.loadLibrary() }.getOrNull()
+    @Volatile private var cachedLibrary: Pair<Pair<Long, Long>, `in`.melo.data.HomeLibrary?>? = null
+
+    /** Read once per saved version: a large library takes a while to read, and every folder asks for it. */
+    private fun library(): `in`.melo.data.HomeLibrary? {
+        val version = catalog.libraryVersion()
+        cachedLibrary?.takeIf { it.first == version }?.let { return it.second }
+        return runCatching { catalog.loadLibrary() }.getOrNull().also { cachedLibrary = version to it }
+    }
 
     private fun playlists(): List<Music> =
         LocalPlaylistStore(context).playlists.value.map { it.asMusic() } + library()?.playlists.orEmpty()

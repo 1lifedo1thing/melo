@@ -109,12 +109,6 @@ val LocalMeloSurface = staticCompositionLocalOf { MeloSurfaceOptions() }
 val LocalAppBackdrop = compositionLocalOf<LayerBackdrop?> { null }
 
 /**
- * What lies under the pages (the colour background), recorded for glass inside a page: a page
- * can't sample itself, but its controls can still bend and blur the ground it is drawn on.
- */
-val LocalPageGround = compositionLocalOf<LayerBackdrop?> { null }
-
-/**
  * The same recorded pages for menus, alerts and popup cards. Unlike [LocalAppBackdrop] it is
  * not taken away inside the pages: a popup is a window of its own above them, so it can
  * sample them wherever it was opened from. Null: not recorded (Solid, or no blur).
@@ -265,7 +259,6 @@ fun meloGlassFill(dark: Boolean, carriesText: Boolean = false): Color {
  */
 @Composable
 fun Modifier.meloLightGlass(shape: Shape, carriesText: Boolean = false): Modifier {
-    LocalPageGround.current?.let { ground -> return meloGlass(shape, carriesText, backdrop = ground) }
     val options = LocalMeloSurface.current
     val dark = isDark(null)
     val edge = surfaceEdgeColor(dark)

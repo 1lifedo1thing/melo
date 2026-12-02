@@ -732,4 +732,6 @@
     <string name="unit_kb">KB</string>
     <string name="unit_mb">MB</string>
     <string name="unit_gb">GB</string>
+    <string name="settings_crash_reports_title">Send crash reports</string>
+    <string name="settings_crash_reports_subtitle">When Melo crashes or a track fails, sends the error, device model, Android and app version to Firebase Crashlytics. No account details, track titles, artists or searches are sent.</string>
 </resources>

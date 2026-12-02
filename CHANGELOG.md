@@ -1,5 +1,33 @@
 # Changelog
 
+## Melo 1.4.1
+
+### Fixes
+
+- Sign-in, Home and search work again in countries YouTube Music does not list, on a SIM from one of them or through a VPN. Melo now sends YouTube a country and a language it accepts, instead of one it answers every request for with an error.
+- Songs that would not play since 1.3 play again ([#22](https://github.com/aarush-io/melo/issues/22)): when a phone's audio decoder fails mid-track, as some Samsung ones do, Melo moves to Android's own decoder and keeps playing.
+- A song whose YouTube Music search failed on a bad connection is tried again later, instead of being skipped as not found.
+- A crash when saving or reading a large library ([#23](https://github.com/aarush-io/melo/issues/23)).
+- A track that cannot be played is skipped with the reason: a copyright claim (with the claimant when YouTube names one), not available in your country, age-restricted, private, needs Premium, paid content, removed or not found.
+- The bitrate shown for lossless add-on tracks is measured from the add-on's own file.
+- Speed Dial is no longer clipped under the top bar when no category chips sit above it.
+
+### Smoother scrolling
+
+- Moving between Speed Dial and the artist dial, and scrolling back to the top, no longer drops frames as the tab bar and mini player fold and unfold.
+- Lighter glass behind the pages, as in 1.3.1.
+- The background blobs update less often, hold still while you touch the screen, and pause while the full player is open.
+
+### Crash reports
+
+- Melo sends crash reports to Firebase Crashlytics so crashes can be found and fixed, along with a few handled failures such as a track YouTube refuses to play or a request it rejects. A report holds the error, the device model, and the Android and app versions; never account details, track names, artists or searches.
+- On by default. Settings → Privacy → Send crash reports turns it off and deletes any report not yet sent. A backup does not carry this choice. See the [privacy policy](PRIVACY.md).
+
+### Under the hood
+
+- Firebase BoM 35.2.0.
+- YouTube client keys moved into a file of their own.
+
 ## Melo 1.4.0
 
 ### Playback

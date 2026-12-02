@@ -60,4 +60,19 @@ internal object AudioOutputPolicy {
         return normalized == "c2.sec.flac.decoder" ||
             (normalized.startsWith("omx.sec.") && normalized.contains("flac"))
     }
+
+    /**
+     * Set once a hardware audio decoder failed in this run: from then on every decoder is the
+     * platform's software one. Some vendor decoders (seen on Samsung's c2.sec ones) time out
+     * mid-track and report it as a crypto error, though nothing here is encrypted.
+     */
+    @Volatile var softwareDecodersOnly = false
+
+    fun isDecoderFailure(error: androidx.media3.common.PlaybackException): Boolean = error.errorCode in DECODER_FAILURES
+
+    private val DECODER_FAILURES = setOf(
+        androidx.media3.common.PlaybackException.ERROR_CODE_DRM_SYSTEM_ERROR,
+        androidx.media3.common.PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+        androidx.media3.common.PlaybackException.ERROR_CODE_DECODING_FAILED,
+    )
 }

@@ -59,5 +59,5 @@ object UsageAnalytics {
     private fun safeCatalog(value: String): String = value.takeIf { it in CATALOGS } ?: "other"
 
     private val CATALOGS = setOf("spotify_catalog", "youtube_music", "local")
-    private val ERROR_CATEGORIES = setOf("network", "decoder", "authorization", "unavailable", "other")
+    private val ERROR_CATEGORIES = setOf("network", "decoder", "authorization", "unavailable", "blocked", "other")
 }

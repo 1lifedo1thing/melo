@@ -86,6 +86,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -317,6 +318,10 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     private val detailJobs = mutableMapOf<String, Job>()
     private val pendingMutations = mutableSetOf<String>()
     private val store = CatalogStore(app)
+    /** One save at a time, and only the newest waiting one: a large library takes a while to write. */
+    private val librarySaves = Channel<HomeLibrary>(Channel.CONFLATED).also { saves ->
+        viewModelScope.launch(Dispatchers.IO) { for (content in saves) store.saveLibrary(content) }
+    }
     internal val catalogStore get() = store
     /** Likes the library read does not show yet. Main thread only. */
     private val favoriteChanges = LinkedHashMap<String, FavoriteChange>()
@@ -825,6 +830,9 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             kotlinx.coroutines.flow.combine(savedIds, youTubeLikes, player.state.map { it.shuffle }.distinctUntilChanged()) { _, _, _ -> }
                 .collect { `in`.melo.playback.AutoBridge.changed() }
         }
+        viewModelScope.launch {
+            `in`.melo.playback.PlaybackSkips.skips.collect { skip -> mutableMessage.value = `in`.melo.playback.PlaybackSkips.message(app, skip) }
+        }
         if (mutableGuest.value) installLibrary(emptyLibrary(), false)
         `in`.melo.data.addons.AddonResolver.init(app)
         viewModelScope.launch {
@@ -1026,8 +1034,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         }
     }
     private fun saveLibrary() {
-        val content = mutableLibrary.value.content ?: return
-        viewModelScope.launch(Dispatchers.IO) { store.saveLibrary(content) }
+        mutableLibrary.value.content?.let(librarySaves::trySend)
     }
     /** Fetches, page by page, the metadata of liked songs this device does not have yet. */
     private suspend fun completeSavedTracks(source: SpotifyLibrary) {
@@ -2076,10 +2083,10 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         if (seed.source == `in`.melo.data.MusicSource.YouTubeMusic ||
             (seed.source == `in`.melo.data.MusicSource.Spotify && catalog == null)) {
             val videoId = seed.youTubeVideoId ?: withContext(Dispatchers.IO) {
-                `in`.melo.data.youtube.TrackMatcher.resolve(`in`.melo.data.youtube.MatchQuery(
+                runCatching { `in`.melo.data.youtube.TrackMatcher.resolve(`in`.melo.data.youtube.MatchQuery(
                     key = seed.id, title = seed.title, artists = seed.subtitle,
                     durationMs = seed.durationMs, album = seed.album,
-                ))
+                )) }.getOrNull()
             } ?: return emptyList()
             return withContext(Dispatchers.IO) {
                 YouTubeMusic.watchQueue("RDAMVM$videoId", videoId, limit = 50)
@@ -2261,9 +2268,9 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         if (track.source == `in`.melo.data.MusicSource.Spotify && catalog != null) return detailForActions(track)?.related.orEmpty()
         if (!online.value) return emptyList()
         val videoId = track.youTubeVideoId ?: withContext(Dispatchers.IO) {
-            `in`.melo.data.youtube.TrackMatcher.resolve(`in`.melo.data.youtube.MatchQuery(
+            runCatching { `in`.melo.data.youtube.TrackMatcher.resolve(`in`.melo.data.youtube.MatchQuery(
                 key = track.id, title = track.title, artists = track.subtitle, durationMs = track.durationMs, album = track.album,
-            ))
+            )) }.getOrNull()
         } ?: return emptyList()
         val found = withContext(Dispatchers.IO) { `in`.melo.data.youtube.YouTubePages.relations(videoId, track.title, track.subtitle) }
             ?: return emptyList()

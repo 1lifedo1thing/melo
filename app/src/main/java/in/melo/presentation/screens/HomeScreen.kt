@@ -841,8 +841,9 @@ fun HomeScreen(model: MeloModel, navController: NavHostController, paddingValues
                                             },
                                         )
                                     },
-                                    // First in the list in landscape, so it keeps its gap under the bar.
-                                    modifier = (if (chipsInList || !wideHome) Modifier.pullUnderChips(HOME_DIAL_PULL_UP)
+                                    // First in the list when no chips row sits above it, so it keeps its
+                                    // gap under the bar instead of being drawn up under the top edge.
+                                    modifier = (if (chipsInList) Modifier.pullUnderChips(HOME_DIAL_PULL_UP)
                                         else Modifier.padding(top = HOME_DIAL_TOP_GAP)).then(Modifier.tourAnchor(TourTarget.SPEED_DIAL)),
                                 )
                             }

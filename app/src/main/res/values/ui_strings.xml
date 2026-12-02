@@ -618,4 +618,16 @@
     <string name="settings_section_spoken_word">Podcasts and audiobooks</string>
     <string name="settings_podcasts_subtitle">Their tab, feed and search</string>
     <string name="settings_audiobooks_subtitle">Free LibriVox audiobooks, beside the podcasts or in their tab</string>
+    <string name="playback_skipped_untitled">this track</string>
+    <string name="playback_skipped_copyright_by">Skipped “%1$s”: blocked by a copyright claim from %2$s</string>
+    <string name="playback_skipped_copyright">Skipped “%1$s”: blocked by a copyright claim</string>
+    <string name="playback_skipped_region">Skipped “%1$s”: not available in your country</string>
+    <string name="playback_skipped_age">Skipped “%1$s”: age-restricted on YouTube</string>
+    <string name="playback_skipped_private">Skipped “%1$s”: the video is private</string>
+    <string name="playback_skipped_premium">Skipped “%1$s”: needs YouTube Music Premium</string>
+    <string name="playback_skipped_paid">Skipped “%1$s”: paid content</string>
+    <string name="playback_skipped_removed">Skipped “%1$s”: the channel behind it was removed</string>
+    <string name="playback_skipped_not_found">Skipped “%1$s”: not found on YouTube Music</string>
+    <string name="playback_skipped_unavailable">Skipped “%1$s”: not available on YouTube</string>
+    <string name="onboarding_consent_crash_reports">Crash reports go to Firebase Crashlytics so crashes get fixed. They hold no personal details, and you can turn them off in Settings › Privacy.</string>
 </resources>

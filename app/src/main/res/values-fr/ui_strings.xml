@@ -619,4 +619,16 @@
     <string name="settings_section_spoken_word">Podcasts et livres audio</string>
     <string name="settings_podcasts_subtitle">Leur onglet, leur fil et leur recherche</string>
     <string name="settings_audiobooks_subtitle">Les livres audio gratuits de LibriVox, à côté des podcasts ou dans leur onglet</string>
+    <string name="playback_skipped_untitled">ce titre</string>
+    <string name="playback_skipped_copyright_by">« %1$s » ignoré : bloqué par une réclamation de droits d’auteur de %2$s</string>
+    <string name="playback_skipped_copyright">« %1$s » ignoré : bloqué par une réclamation de droits d’auteur</string>
+    <string name="playback_skipped_region">« %1$s » ignoré : non disponible dans votre pays</string>
+    <string name="playback_skipped_age">« %1$s » ignoré : soumis à une limite d’âge sur YouTube</string>
+    <string name="playback_skipped_private">« %1$s » ignoré : la vidéo est privée</string>
+    <string name="playback_skipped_premium">« %1$s » ignoré : nécessite YouTube Music Premium</string>
+    <string name="playback_skipped_paid">« %1$s » ignoré : contenu payant</string>
+    <string name="playback_skipped_removed">« %1$s » ignoré : la chaîne a été supprimée</string>
+    <string name="playback_skipped_not_found">« %1$s » ignoré : introuvable sur YouTube Music</string>
+    <string name="playback_skipped_unavailable">« %1$s » ignoré : non disponible sur YouTube</string>
+    <string name="onboarding_consent_crash_reports">Les rapports de plantage partent vers Firebase Crashlytics pour que les plantages soient corrigés. Ils ne contiennent aucune donnée personnelle, et vous pouvez les désactiver dans Réglages › Confidentialité.</string>
 </resources>

@@ -619,4 +619,16 @@
     <string name="settings_section_spoken_word">Podcasts e audiolivros</string>
     <string name="settings_podcasts_subtitle">A aba, o feed e a pesquisa deles</string>
     <string name="settings_audiobooks_subtitle">Audiolivros gratuitos do LibriVox, ao lado dos podcasts ou na aba deles</string>
+    <string name="playback_skipped_untitled">esta faixa</string>
+    <string name="playback_skipped_copyright_by">“%1$s” pulada: bloqueada por uma reivindicação de direitos autorais de %2$s</string>
+    <string name="playback_skipped_copyright">“%1$s” pulada: bloqueada por uma reivindicação de direitos autorais</string>
+    <string name="playback_skipped_region">“%1$s” pulada: indisponível no seu país</string>
+    <string name="playback_skipped_age">“%1$s” pulada: com restrição de idade no YouTube</string>
+    <string name="playback_skipped_private">“%1$s” pulada: o vídeo é privado</string>
+    <string name="playback_skipped_premium">“%1$s” pulada: requer YouTube Music Premium</string>
+    <string name="playback_skipped_paid">“%1$s” pulada: conteúdo pago</string>
+    <string name="playback_skipped_removed">“%1$s” pulada: o canal foi removido</string>
+    <string name="playback_skipped_not_found">“%1$s” pulada: não encontrada no YouTube Music</string>
+    <string name="playback_skipped_unavailable">“%1$s” pulada: indisponível no YouTube</string>
+    <string name="onboarding_consent_crash_reports">Os relatórios de falhas vão para o Firebase Crashlytics para que as falhas sejam corrigidas. Eles não têm dados pessoais, e você pode desativá-los em Configurações › Privacidade.</string>
 </resources>

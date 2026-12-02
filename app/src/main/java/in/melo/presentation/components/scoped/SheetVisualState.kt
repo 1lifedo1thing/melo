@@ -78,6 +78,7 @@ internal fun rememberSheetVisualState(
     swipeDismissProgress: Float,
     collapsedExtraStartPx: () -> Float = { 0f },
     collapsedExtraEndPx: () -> Float = { 0f },
+    collapsedExtraYPx: () -> Float = { 0f },
 ): SheetVisualState {
     // Compute in px to be read inside graphicsLayer (draw phase) — zero relayout per drag frame.
     val density = LocalDensity.current
@@ -93,7 +94,7 @@ internal fun rememberSheetVisualState(
     val containerHeightPx = remember(containerHeight, density) { with(density) { containerHeight.toPx() } }
     val baseBottomPaddingPx = remember(baseBottomPadding, density) { with(density) { baseBottomPadding.toPx() } }
     val predictiveBackCollapseProgressState = rememberUpdatedState(predictiveBackCollapseProgress)
-    val visualSheetTranslationYProvider: () -> Float = remember(
+    val sheetTranslationYProvider: () -> Float = remember(
         currentSheetTranslationY,
         sheetCollapsedTargetY
     ) {
@@ -103,6 +104,14 @@ internal fun rememberSheetVisualState(
                 (sheetCollapsedTargetY * progress)
         }
     }
+    // Where the sheet is placed: the tab bar's fold glide added, gone as the player opens.
+    val collapsedExtraYState = rememberUpdatedState(collapsedExtraYPx)
+    val visualSheetTranslationYProvider: () -> Float = remember(sheetTranslationYProvider, playerContentExpansionFraction) {
+        {
+            val open = playerContentExpansionFraction.value.coerceIn(0f, 1f)
+            sheetTranslationYProvider() + collapsedExtraYState.value() * (1f - open)
+        }
+    }
 
     val playerContentAreaHeightPxProvider: () -> Float = remember(
         showPlayerContentArea,
@@ -110,14 +119,14 @@ internal fun rememberSheetVisualState(
         predictiveBackCollapseProgress,
         miniHeightPx,
         containerHeightPx,
-        visualSheetTranslationYProvider,
+        sheetTranslationYProvider,
         sheetCollapsedTargetY
     ) {
         {
             if (showPlayerContentArea) {
                 val effectiveFraction = playerContentExpansionFraction.value * (1f - predictiveBackCollapseProgress)
                 val safeFraction = effectiveFraction.coerceIn(0f, 1f)
-                val translationY = visualSheetTranslationYProvider()
+                val translationY = sheetTranslationYProvider()
                 
                 if (translationY <= sheetCollapsedTargetY) {
                     val targetBottom = androidx.compose.ui.util.lerp(

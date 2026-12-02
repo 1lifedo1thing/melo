@@ -616,4 +616,16 @@
     <string name="settings_section_spoken_word">Podcasts und Hörbücher</string>
     <string name="settings_podcasts_subtitle">Ihr Tab, Feed und ihre Suche</string>
     <string name="settings_audiobooks_subtitle">Kostenlose LibriVox-Hörbücher, neben den Podcasts oder in deren Tab</string>
+    <string name="playback_skipped_untitled">dieser Titel</string>
+    <string name="playback_skipped_copyright_by">„%1$s“ übersprungen: durch einen Urheberrechtsanspruch von %2$s gesperrt</string>
+    <string name="playback_skipped_copyright">„%1$s“ übersprungen: durch einen Urheberrechtsanspruch gesperrt</string>
+    <string name="playback_skipped_region">„%1$s“ übersprungen: in deinem Land nicht verfügbar</string>
+    <string name="playback_skipped_age">„%1$s“ übersprungen: auf YouTube altersbeschränkt</string>
+    <string name="playback_skipped_private">„%1$s“ übersprungen: das Video ist privat</string>
+    <string name="playback_skipped_premium">„%1$s“ übersprungen: erfordert YouTube Music Premium</string>
+    <string name="playback_skipped_paid">„%1$s“ übersprungen: kostenpflichtiger Inhalt</string>
+    <string name="playback_skipped_removed">„%1$s“ übersprungen: der Kanal dahinter wurde entfernt</string>
+    <string name="playback_skipped_not_found">„%1$s“ übersprungen: nicht auf YouTube Music gefunden</string>
+    <string name="playback_skipped_unavailable">„%1$s“ übersprungen: auf YouTube nicht verfügbar</string>
+    <string name="onboarding_consent_crash_reports">Absturzberichte gehen an Firebase Crashlytics, damit Abstürze behoben werden. Sie enthalten keine persönlichen Daten, und du kannst sie unter Einstellungen › Datenschutz ausschalten.</string>
 </resources>

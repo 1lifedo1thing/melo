@@ -25,4 +25,18 @@ class DeviceCatalogueCountryTest {
         assertEquals("IN", deviceCatalogueCountry(listOf(null, "", "001", "U1", "IND")))
         assertEquals("IN", deviceCatalogueCountry(emptyList()))
     }
+
+    @Test fun regionsYouTubeDoesNotServeFallThroughToTheNextClue() {
+        // An Iranian SIM on a VPN with an English (US) phone: YouTube answers 400 to gl=IR.
+        assertEquals("US", deviceCatalogueCountry(listOf("ir", "ir", "IR", "US", "US")))
+        assertEquals("IN", deviceCatalogueCountry(listOf("CU", "KP", "SY", "CN")))
+    }
+
+    @Test fun languagesYouTubeDoesNotTakeBecomeEnglish() {
+        assertEquals("fa", catalogueLanguageFor("fa"))
+        assertEquals("in", catalogueLanguageFor("in"))
+        assertEquals("en", catalogueLanguageFor("ckb"))
+        assertEquals("en", catalogueLanguageFor("so"))
+        assertEquals("en", catalogueLanguageFor(null))
+    }
 }

@@ -957,6 +957,16 @@ private fun DataSettings(model: MeloModel, navController: NavHostController) {
                 },
                 leadingIcon = { Icon(MeloIcons.Lock, null, tint = MaterialTheme.colorScheme.secondary) },
             )
+            SwitchSettingItem(
+                title = stringResource(R.string.settings_crash_reports_title),
+                subtitle = stringResource(R.string.settings_crash_reports_subtitle),
+                checked = settings.crashReportsEnabled,
+                onCheckedChange = { enabled ->
+                    model.ui.updateSettings { it.copy(crashReportsEnabled = enabled) }
+                    `in`.melo.data.CrashReporting.setEnabled(enabled)
+                },
+                leadingIcon = { Icon(MeloIcons.Lock, null, tint = MaterialTheme.colorScheme.secondary) },
+            )
         }
         SettingsSearchable(stringResource(R.string.settings_privacy_title), stringResource(R.string.privacy_policy_link)) { PrivacyPolicyLink() }
     }

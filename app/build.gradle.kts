@@ -7,9 +7,12 @@ plugins {
 }
 
 // Firebase setup is optional for local builds until the app owner adds app/google-services.json.
-// A separate test installation (-PmeloTestApplicationId) has no Firebase client and sends no analytics.
+// A separate test installation (-PmeloTestApplicationId) has no Firebase client and sends no analytics
+// or crash reports.
 if (file("google-services.json").isFile && !project.hasProperty("meloTestApplicationId")) {
     apply(plugin = "com.google.gms.google-services")
+    // Uploads each release's R8 mapping file, so crash reports show readable stack traces.
+    apply(plugin = "com.google.firebase.crashlytics")
 }
 
 val updateRepository = providers.gradleProperty("meloUpdateRepository").getOrElse("aarush-io/melo")
@@ -45,8 +48,8 @@ android {
         applicationId = providers.gradleProperty("meloTestApplicationId").getOrElse("in.melo")
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "1.4.0"
+        versionCode = 11
+        versionName = "1.4.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // A fork must never offer the upstream APK as an update.
         buildConfigField("String", "UPDATE_REPOSITORY", "\"$updateRepository\"")
@@ -145,8 +148,9 @@ val newPipeExtractorStripped = tasks.register<org.gradle.api.tasks.bundling.Jar>
 }
 
 dependencies {
-    implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-analytics")
+    implementation("com.google.firebase:firebase-crashlytics")
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.4")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.4")

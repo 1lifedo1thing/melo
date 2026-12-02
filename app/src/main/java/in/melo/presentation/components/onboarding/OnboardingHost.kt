@@ -320,6 +320,15 @@ private fun OnboardingCard(
             color = colors.secondaryLabel,
             textAlign = TextAlign.Center,
         )
+        if (step == OnboardingStep.CONSENT) {
+            Text(
+                text = stringResource(R.string.onboarding_consent_crash_reports),
+                modifier = Modifier.padding(top = 10.dp),
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = MeloTextSize.Caption, lineHeight = 16.sp),
+                color = colors.secondaryLabel,
+                textAlign = TextAlign.Center,
+            )
+        }
         if (step == OnboardingStep.WELCOME) LookChoices(colors.secondaryLabel)
         Box(Modifier.height(20.dp))
         when (step) {

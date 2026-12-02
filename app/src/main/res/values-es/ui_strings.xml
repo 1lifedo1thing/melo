@@ -619,4 +619,16 @@
     <string name="settings_section_spoken_word">Podcasts y audiolibros</string>
     <string name="settings_podcasts_subtitle">Su pestaña, feed y búsqueda</string>
     <string name="settings_audiobooks_subtitle">Audiolibros gratuitos de LibriVox, junto a los podcasts o en su pestaña</string>
+    <string name="playback_skipped_untitled">esta canción</string>
+    <string name="playback_skipped_copyright_by">Se omitió «%1$s»: bloqueada por una reclamación de derechos de autor de %2$s</string>
+    <string name="playback_skipped_copyright">Se omitió «%1$s»: bloqueada por una reclamación de derechos de autor</string>
+    <string name="playback_skipped_region">Se omitió «%1$s»: no está disponible en tu país</string>
+    <string name="playback_skipped_age">Se omitió «%1$s»: tiene restricción de edad en YouTube</string>
+    <string name="playback_skipped_private">Se omitió «%1$s»: el vídeo es privado</string>
+    <string name="playback_skipped_premium">Se omitió «%1$s»: requiere YouTube Music Premium</string>
+    <string name="playback_skipped_paid">Se omitió «%1$s»: contenido de pago</string>
+    <string name="playback_skipped_removed">Se omitió «%1$s»: el canal se eliminó</string>
+    <string name="playback_skipped_not_found">Se omitió «%1$s»: no se encontró en YouTube Music</string>
+    <string name="playback_skipped_unavailable">Se omitió «%1$s»: no está disponible en YouTube</string>
+    <string name="onboarding_consent_crash_reports">Los informes de fallos se envían a Firebase Crashlytics para poder corregirlos. No contienen datos personales y puedes desactivarlos en Ajustes › Privacidad.</string>
 </resources>

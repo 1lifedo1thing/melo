@@ -104,16 +104,12 @@ internal fun BoxScope.UnifiedPlayerMiniAndFullLayers(
                             alpha = (1f - playerContentExpansionFraction.value / 0.2f)
                                 .coerceIn(0f, 1f)
                         }
+                        // Laid out at the screen's width (see the sheet's inner layout): the mini
+                        // player narrows itself to the card's width and start.
                         .layout { measurable, constraints ->
-                            val fraction = playerContentExpansionFraction.value
                             val startPaddingPx = currentHorizontalPaddingStartPxProvider().toInt().coerceAtLeast(0)
                             val endPaddingPx = currentHorizontalPaddingEndPxProvider().toInt().coerceAtLeast(0)
-                            
-                            val targetWidth = if (fraction > 0f) {
-                                (constraints.maxWidth - startPaddingPx - endPaddingPx).coerceAtLeast(0)
-                            } else {
-                                constraints.maxWidth
-                            }
+                            val targetWidth = (constraints.maxWidth - startPaddingPx - endPaddingPx).coerceAtLeast(0)
                             val placeable = measurable.measure(
                                 constraints.copy(
                                     minWidth = targetWidth,
@@ -121,8 +117,7 @@ internal fun BoxScope.UnifiedPlayerMiniAndFullLayers(
                                 )
                             )
                             layout(constraints.maxWidth, constraints.maxHeight) {
-                                val xOffset = if (fraction > 0f) startPaddingPx else 0
-                                placeable.placeRelative(xOffset, 0)
+                                placeable.placeRelative(startPaddingPx, 0)
                             }
                         }
                         .zIndex(miniPlayerZIndex)

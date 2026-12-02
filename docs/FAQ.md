@@ -64,6 +64,18 @@ Yes. On the playlist's page, ⋮ → Convert to…, then choose Spotify, YouTube
 
 Download an album, a playlist or a track from its page. Recently played and upcoming tracks are also kept in a cache you can size in Settings → Cached storage. Audio stays in the app's private storage. The offline mode switch stops all network access from the app.
 
+## Why was a track skipped?
+
+YouTube refused to play it, and Melo moves on rather than stopping. A message says why: a copyright claim (with the claimant when YouTube names one), not available in your country, age-restricted, private, needs YouTube Music Premium, paid content, removed, or no match found. A song whose search failed because the connection dropped is not skipped for good; it is tried again later.
+
+## Nothing loads, or Google sign-in fails. What can I do?
+
+Update to the latest release first: since 1.4.1, Melo works in countries YouTube Music does not list, on a SIM from one of them or through a VPN. If it still fails, Settings → Diagnostic report gives a text to attach to a bug report. It records which request failed and why, without your account details.
+
+## Does Melo send crash reports?
+
+Yes, to Firebase Crashlytics, so crashes can be found and fixed. A report holds the error, the device model, and the Android and app versions, never account details, track names, artists or searches. It is on by default; Settings → Privacy → Send crash reports turns it off and deletes any report not yet sent. Usage analytics are a separate choice, off unless you turn them on. See the [privacy policy](https://github.com/aarush-io/melo/blob/main/PRIVACY.md).
+
 ## Can I use Melo to save MP3 files or skip Premium?
 
 No. Melo never writes decrypted audio and does not unlock anything your account does not have.

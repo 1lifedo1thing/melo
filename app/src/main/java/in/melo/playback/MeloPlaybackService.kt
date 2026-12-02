@@ -88,7 +88,16 @@ class MeloPlaybackService : MediaLibraryService() {
     private var discord: DiscordPresence? = null
     private var scrobbling: Scrobbling? = null
     private var upgrader: LosslessUpgrader? = null
-    private val effectsScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate + kotlinx.coroutines.SupervisorJob())
+    // A failure in one of the service's side tasks (read-ahead, recovery, routing) is reported and
+    // dropped: it must never take the player, and the music, down with it.
+    private val effectsScope = kotlinx.coroutines.CoroutineScope(
+        kotlinx.coroutines.Dispatchers.Main.immediate + kotlinx.coroutines.SupervisorJob() +
+            kotlinx.coroutines.CoroutineExceptionHandler { _, error ->
+                android.util.Log.e("MeloPlaybackService", "side task failed", error)
+                `in`.melo.data.diagnostics.DiagnosticLog.record("recovered", "service task ${error.javaClass.name}")
+                `in`.melo.data.CrashReporting.nonFatal("service task failed", error)
+            },
+    )
     /** The one source factory both decks read through, kept to build fresh decks when the output changes. */
     private var sources: MeloMediaSourceFactory? = null
 
@@ -182,7 +191,7 @@ class MeloPlaybackService : MediaLibraryService() {
             bufferingStartedAt = null
             UsageAnalytics.buffering(this, SystemClock.elapsedRealtime() - startedAt, telemetryCatalog())
         }
-        fun errorCategory(error: PlaybackException): String = when (error.errorCode) {
+        fun errorCategory(error: PlaybackException): String = if (permanentYouTubeFailure(error) != null) "blocked" else when (error.errorCode) {
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
             PlaybackException.ERROR_CODE_TIMEOUT -> "network"
@@ -412,8 +421,11 @@ class MeloPlaybackService : MediaLibraryService() {
                 setEnableAudioFloatOutput(configuredFloatOutput)
                 // c2.sec.flac.decoder advances one extra 232 ms timestamp per buffer when float PCM is
                 // requested, so FLAC decodes through the platform software codec.
+                // A decoder that fails to start hands over to the next one instead of stopping playback.
+                setEnableDecoderFallback(true)
                 setMediaCodecSelector { mimeType, requiresSecureDecoder, requiresTunnelingDecoder ->
-                    val selector = if (mimeType == MimeTypes.AUDIO_FLAC) MediaCodecSelector.PREFER_SOFTWARE else MediaCodecSelector.DEFAULT
+                    val software = mimeType == MimeTypes.AUDIO_FLAC || AudioOutputPolicy.softwareDecodersOnly
+                    val selector = if (software) MediaCodecSelector.PREFER_SOFTWARE else MediaCodecSelector.DEFAULT
                     val candidates = selector.getDecoderInfos(mimeType, requiresSecureDecoder, requiresTunnelingDecoder)
                     if (mimeType == MimeTypes.AUDIO_FLAC) candidates.filterNot { AudioOutputPolicy.isUnsafeFloatFlacDecoder(it.name) }
                     else candidates

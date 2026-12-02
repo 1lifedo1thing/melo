@@ -10,6 +10,7 @@ package `in`.melo.presentation
 
 import `in`.melo.presentation.components.MeloSnackbar
 import `in`.melo.presentation.components.ambientBlobs
+import `in`.melo.presentation.components.ambientTouchHold
 import `in`.melo.ui.theme.MeloLayout
 import android.graphics.RenderEffect as AndroidRenderEffect
 import android.graphics.Shader as AndroidShader
@@ -281,15 +282,20 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
             }
         }
     }
-    val miniPlayerBottomMargin by remember(systemNavBarInset, visibleNavBarOccupiedHeight, navBarCompactMode, navFoldState) {
-        derivedStateOf {
+    val miniPlayerMarginAt: (Float) -> androidx.compose.ui.unit.Dp = remember(systemNavBarInset, visibleNavBarOccupiedHeight, navBarCompactMode) {
+        { fold ->
             val open = if (visibleNavBarOccupiedHeight > systemNavBarInset) visibleNavBarOccupiedHeight else systemNavBarInset
             // Folded, the mini player sits on the bar's centre line.
             val docked = systemNavBarInset + resolveNavBarContentHeight(navBarCompactMode) / 2 -
                 MiniPlayerHeight / 2 - MiniPlayerBottomSpacer
-            lerp(open, docked, navFoldState.value.coerceIn(0f, 1f))
+            lerp(open, docked, fold.coerceIn(0f, 1f))
         }
     }
+    // The player sheet is anchored where the fold is going, so it moves its anchor once per fold;
+    // the glide there is an offset read at layout. Fed the animated margin, the whole sheet
+    // recomposed and re-anchored on every frame of the fold.
+    val navFoldTarget = if (navFolded) 1f else 0f
+    val miniPlayerBottomMargin = miniPlayerMarginAt(navFoldTarget)
     val shouldRenderNavigationBar by remember(shouldHideNavigationBar, navBarVisibilityProgress) {
         derivedStateOf { !shouldHideNavigationBar || navBarVisibilityProgress > 0.01f }
     }
@@ -318,7 +324,6 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
         { drawRect(windowBackground); drawContent() }
     }
     val appBackdrop = `in`.melo.ui.glass.backdrop.backdrops.rememberLayerBackdrop(onDraw = paintBackdrop)
-    val pageGround = `in`.melo.ui.glass.backdrop.backdrops.rememberLayerBackdrop()
     // The whole screen as it shows (the pages, the bars and the player over them), for the menus
     // and sheets in windows of their own: one opened from Now Playing then has the player under
     // its glass, not the pages the player covers. Nothing in this window samples it.
@@ -352,12 +357,17 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
     val ambientSecondary = if (ambientSongTint != null && !ambientArtColors.isNullOrEmpty()) {
         ambientArtColors[0]
     } else `in`.melo.presentation.components.ambientCompanion(ambientPrimary)
+    // The pages are hidden under the open player, so the blobs behind them hold still there.
+    val playerCoversPages by remember {
+        derivedStateOf { playerViewModel.playerContentExpansionFraction.value > 0.99f }
+    }
     val ambientBlobs = if (ambientOn) {
         `in`.melo.presentation.components.rememberAmbientBlobs(
             primary = ambientPrimary,
             secondary = ambientSecondary,
             // Still behind a sign-in page: the WebView would otherwise redraw with every frame of the blobs.
-            animate = !`in`.melo.presentation.utils.LocalReducedMotion.current && appInForeground && !onWebPage,
+            animate = !`in`.melo.presentation.utils.LocalReducedMotion.current && appInForeground && !onWebPage &&
+                !playerCoversPages,
             dark = ambientDark,
         )
     } else null
@@ -377,6 +387,7 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
     ) {
     Scaffold(
         modifier = Modifier.fillMaxSize()
+            .then(if (ambientBlobs != null) Modifier.ambientTouchHold() else Modifier)
             .then(if (recordBackdrop) Modifier.layerBackdrop(screenBackdrop) else Modifier),
         snackbarHost = { SnackbarHost(snackbar) { MeloSnackbar(it) } },
         bottomBar = {
@@ -506,6 +517,9 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
             val foldEndPx = with(density) { barEdgeInset.toPx() }
             val foldExtraStartPx: () -> Float = remember(foldStartPx) { { foldStartPx * navFoldState.value } }
             val foldExtraEndPx: () -> Float = remember(foldEndPx) { { foldEndPx * navFoldState.value } }
+            val foldExtraYPx: () -> Float = remember(miniPlayerMarginAt, navFoldTarget, density) {
+                { with(density) { (miniPlayerMarginAt(navFoldTarget) - miniPlayerMarginAt(navFoldState.value)).toPx() } }
+            }
             val expansionFractionProvider = remember(playerViewModel.playerContentExpansionFraction) {
                 { playerViewModel.playerContentExpansionFraction.value }
             }
@@ -529,16 +543,10 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
                     .then(if (recordBackdrop) Modifier.layerBackdrop(appBackdrop) else Modifier)
                     .nestedScroll(navFoldScroll)
             ) {
-                Box(
-                    Modifier.fillMaxSize()
-                        .then(if (recordBackdrop) Modifier.layerBackdrop(pageGround) else Modifier)
-                        .ambientBlobs(ambientBlobs)
-                )
+                Box(Modifier.fillMaxSize().ambientBlobs(ambientBlobs))
                 // Nothing inside the recorded pages samples them: a surface can't blur the layer it is drawn into.
-                // Their controls bend the ground under the pages instead.
                 CompositionLocalProvider(
                     `in`.melo.ui.glass.LocalAppBackdrop provides null,
-                    `in`.melo.ui.glass.LocalPageGround provides if (recordBackdrop) pageGround else null,
                 ) {
                     AppNavigation(
                         model = model,
@@ -582,6 +590,7 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
                 isNavBarHidden = isNavBarEffectivelyHidden,
                 collapsedExtraStartPx = foldExtraStartPx,
                 collapsedExtraEndPx = foldExtraEndPx,
+                collapsedExtraYPx = foldExtraYPx,
             )
 
             val dismissUndoBarSlice by remember {

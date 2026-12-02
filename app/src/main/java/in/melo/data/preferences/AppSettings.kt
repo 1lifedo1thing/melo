@@ -165,6 +165,8 @@ data class AppSettings(
     val showSearchSources: Boolean = false,
     /** Firebase usage analytics; off until the user agrees on the first-run screen, and changeable in Privacy settings. */
     val analyticsEnabled: Boolean = false,
+    /** Firebase Crashlytics crash reports; on unless turned off in Privacy settings. Nothing personal is attached. */
+    val crashReportsEnabled: Boolean = true,
     /** Bars, menus and cards: "glass", "frost" or "solid". See [`in`.melo.ui.glass.MeloSurfaceStyle]. */
     val surfaceStyle: String = "glass",
     /** Glass options: transparency 0..1, blur in dp, saturation. */
@@ -258,6 +260,7 @@ data class AppSettings(
         .put("showPlayerMenuButton", showPlayerMenuButton).put("miniPlayerSwipe", miniPlayerSwipe)
         .put("showSearchSources", showSearchSources)
         .put("analyticsEnabled", analyticsEnabled)
+        .put("crashReportsEnabled", crashReportsEnabled)
         .put("surfaceStyle", surfaceStyle).put("glassTransparency", glassTransparency.toDouble())
         .put("glassBlur", glassBlur.toDouble()).put("glassSaturation", glassSaturation.toDouble())
         .put("glassTint", glassTint).put("glassTintDarkness", glassTintDarkness.toDouble())
@@ -413,6 +416,7 @@ data class AppSettings(
                     .takeIf { it in setOf(MINI_SWIPE_TRACKS, MINI_SWIPE_DISMISS, MINI_SWIPE_OFF) } ?: d.miniPlayerSwipe,
                 showSearchSources = json.optBoolean("showSearchSources", d.showSearchSources),
                 analyticsEnabled = json.optBoolean("analyticsEnabled", d.analyticsEnabled),
+                crashReportsEnabled = json.optBoolean("crashReportsEnabled", d.crashReportsEnabled),
                 surfaceStyle = `in`.melo.ui.glass.MeloSurfaceStyle.of(json.optString("surfaceStyle", d.surfaceStyle)).key,
                 glassTransparency = json.optDouble("glassTransparency", d.glassTransparency.toDouble()).toFloat().coerceIn(0f, 1f),
                 glassBlur = json.optDouble("glassBlur", d.glassBlur.toDouble()).toFloat().coerceIn(0f, 32f),

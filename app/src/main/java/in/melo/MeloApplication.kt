@@ -26,6 +26,7 @@ class MeloApplication : Application(), ImageLoaderFactory {
         androidx.compose.material3.ComposeMaterial3Flags.isAnchoredDraggableComponentsInvalidationFixEnabled = true
         androidx.compose.material3.ComposeMaterial3Flags.isAnchoredDraggableComponentsStrictOffsetCheckEnabled = false
         val analyticsEnabled = SettingsStore.get(this).settings.value.analyticsEnabled
+        `in`.melo.data.CrashReporting.setEnabled(SettingsStore.get(this).settings.value.crashReportsEnabled)
         `in`.melo.data.MeloTelemetry.initialize(this)
         UsageAnalytics.setEnabled(this, analyticsEnabled)
         `in`.melo.data.diagnostics.DiagnosticLog.init(this)

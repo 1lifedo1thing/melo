@@ -32,6 +32,7 @@ import org.schabi.newpipe.extractor.downloader.Request
 import org.schabi.newpipe.extractor.downloader.Response
 import org.schabi.newpipe.extractor.exceptions.AccountTerminatedException
 import org.schabi.newpipe.extractor.exceptions.AgeRestrictedContentException
+import org.schabi.newpipe.extractor.exceptions.ContentNotAvailableException
 import org.schabi.newpipe.extractor.exceptions.GeographicRestrictionException
 import org.schabi.newpipe.extractor.exceptions.PaidContentException
 import org.schabi.newpipe.extractor.exceptions.PrivateContentException
@@ -109,7 +110,9 @@ internal object NewPipeResolver {
             rememberUnplayable(videoId, reason)
             throw PermanentlyUnplayableException(reason)
         }
-        throw e
+        // The player and the read-ahead only expect an IOException from a data source: anything else
+        // the extractor throws would escape them and take the app down.
+        throw e as? IOException ?: IOException("Stream resolution failed: ${e.javaClass.simpleName}", e)
     }
 
     private suspend fun newPipeStream(videoId: String, select: (List<Pair<Int, AudioStream>>) -> AudioStream?): Stream {
@@ -181,9 +184,24 @@ internal object NewPipeResolver {
         is PrivateContentException -> "This track is private"
         is AccountTerminatedException -> "The channel behind this track was terminated"
         is SoundCloudGoPlusContentException -> "This track needs SoundCloud Go+"
+        // Any other verdict YouTube gives about the video itself, such as a copyright claim. A sign-in
+        // or bot check is about the session, not the track, and may pass on the next try.
+        is ContentNotAvailableException -> unavailableReason(e.message.orEmpty())
         // The classification has to survive being wrapped, or it never fires.
         else -> e.cause?.takeIf { it !== e }?.let(::permanentReason)
     }
+
+    /** The reason behind a generic refusal, or null when the refusal is about the session. */
+    internal fun unavailableReason(message: String): String? {
+        if (SESSION_REFUSAL.containsMatchIn(message)) return null
+        CLAIM.find(message)?.let { match -> return "This track was blocked by a copyright claim from ${match.groupValues[1].trim()}" }
+        if (COPYRIGHT.containsMatchIn(message)) return "This track was blocked by a copyright claim"
+        return "This track isn't available on YouTube"
+    }
+
+    private val SESSION_REFUSAL = Regex("""LOGIN_REQUIRED|not a bot|sign in to confirm""", RegexOption.IGNORE_CASE)
+    private val CLAIM = Regex("""claimed content by ([^".]+)""", RegexOption.IGNORE_CASE)
+    private val COPYRIGHT = Regex("""copyright|claimed content""", RegexOption.IGNORE_CASE)
 
     // ---- Verdicts and memo ----------------------------------------------------------------------
 

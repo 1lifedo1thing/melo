@@ -1,6 +1,6 @@
 # Melo Privacy Policy
 
-Last updated: December 1, 2026
+Last updated: December 2, 2026
 
 Melo has no account system of its own and no advertising SDK. It talks directly to the music services you use. This page lists everything the app sends, and where.
 
@@ -11,6 +11,14 @@ On first launch Melo asks whether you want to share anonymous playback statistic
 When it is on, Melo sends four events to Firebase Analytics: a playback start, the time the player reported playing, buffering time, and a playback error category. Each event names the catalog it came from, such as Spotify or YouTube Music. Firebase also automatically receives app-lifecycle and engagement signals, a per-install app-instance identifier, app and Android version details, and basic device information. Google Analytics may infer a broad region, such as a country, from network information.
 
 Melo never sends account details, cookies, track or artist names, track IDs, searches, playlists, queue contents or listening history to Firebase. Automatic screen-view reporting, Android Advertising ID collection and ad-personalization signals are disabled. Turning analytics off stops future collection. Data already sent remains subject to Firebase/Google Analytics retention. See [Google’s privacy information](https://policies.google.com/privacy) and [Firebase’s Android data disclosure](https://firebase.google.com/docs/android/play-data-disclosure).
+
+## Crash reports (on unless you turn them off)
+
+So that crashes get found and fixed, Melo sends crash reports to Firebase Crashlytics. This is on by default, including for existing installs, and you can turn it off anytime in **Settings → Privacy → Send crash reports**. Turning it off stops future reports and deletes any report not yet sent.
+
+A report holds the error and its stack trace, the app version, the device model and manufacturer, the Android version, and basic device state at the time (such as free memory and storage, and orientation). Crashlytics adds a random per-install identifier so the same crash on one device is counted once. Melo also reports a few handled failures, such as a track YouTube refuses to play or a request YouTube rejects as malformed, with any web address or track id removed from the message first.
+
+Crash reports never include account details, cookies, track or artist names, searches, playlists or listening history, and Melo sets no user identifier. Reports are used only to fix bugs. The legal basis is Melo's legitimate interest in keeping the app working, balanced by this minimal data and the setting to turn it off. Crashlytics keeps reports for 90 days. See [Firebase’s privacy information](https://firebase.google.com/support/privacy).
 
 ## Live listener count
 
@@ -49,7 +57,7 @@ Each service’s own privacy policy applies to what it receives.
 - Downloaded and cached audio as delivered: encrypted for Spotify, plain for other sources.
 - Settings, pins, playlists, listening history, audiobook progress, installed add-ons, YouTube Music matches of Spotify tracks and search history.
 
-Sign out (Settings → Accounts) erases the Spotify credential and stops playback. Disconnecting the Google account erases its cookies, the app’s web cookies and the playlist pages read with it; the playlists stay on YouTube Music. A backup you export contains your settings and playlists, never the analytics choice or account credentials. Clearing the app’s data erases everything.
+Sign out (Settings → Accounts) erases the Spotify credential and stops playback. Disconnecting the Google account erases its cookies, the app’s web cookies and the playlist pages read with it; the playlists stay on YouTube Music. A backup you export contains your settings and playlists, never the analytics or crash-report choice or account credentials. Clearing the app’s data erases everything.
 
 ## Permissions
 

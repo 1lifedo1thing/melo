@@ -488,7 +488,7 @@ class SpotifyPlayer(context: Context, scope: CoroutineScope) : AutoCloseable {
         }
         mutableState.value = Playback(queue, index, player.isPlaying, player.playbackState == Player.STATE_BUFFERING,
             player.currentPosition.coerceIn(0, Int.MAX_VALUE.toLong()).toInt(), duration.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(),
-            ShuffleMemory.enabled, player.repeatMode, error, player.hasNextMediaItem() || after.isNotEmpty(), player.playWhenReady, currentAudioFormat(player, queue.getOrNull(index)),
+            ShuffleMemory.enabled, player.repeatMode, error, player.hasNextMediaItem() || after.isNotEmpty(), player.playWhenReady, currentAudioFormat(appContext, player, queue.getOrNull(index)),
             userQueue(player).size, hasRadioRecommendations, remainingContextTracks, contextTailId)
         remember(player)
     }
@@ -544,16 +544,37 @@ class SpotifyPlayer(context: Context, scope: CoroutineScope) : AutoCloseable {
     override fun close() { controller?.removeListener(listener); MediaController.releaseFuture(future); controller = null }
 }
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-private fun currentAudioFormat(player: Player, track: Music?): String {
+private fun currentAudioFormat(context: android.content.Context, player: Player, track: Music?): String {
     val group = player.currentTracks.groups.firstOrNull { it.type == C.TRACK_TYPE_AUDIO && it.isSelected } ?: return ""
     val format = (0 until group.length).firstOrNull(group::isTrackSelected)?.let(group::getTrackFormat) ?: return ""
-    // Opus in WebM or Ogg states no bitrate. Then it is the average of the stream YouTube served, or for a device
-    // file, the one its library entry measured from the file's size.
-    val bitrate = listOf(format.bitrate, format.averageBitrate, format.peakBitrate).firstOrNull { it > 0 }
-        ?: player.currentMediaItem?.mediaId?.let { YouTubeServed.averageKbps(it, player.duration) }?.times(1000)
-        ?: track?.quality?.let(STATED_KBPS::find)?.groupValues?.get(1)?.toIntOrNull()?.times(1000)
+    val id = player.currentMediaItem?.mediaId
+    val stated = listOf(format.bitrate, format.averageBitrate, format.peakBitrate).firstOrNull { it > 0 }
+    // FLAC and Opus state no bitrate. An add-on copy is measured from its own file; the YouTube
+    // stream's size, or the library entry's figure, describes another file and says nothing of it.
+    val addon = id?.let { AddonPlayback.served[it] }
+    val bitrate = stated ?: if (addon != null) addonBitrate(context, addon, player.duration) else {
+        id?.let { YouTubeServed.averageKbps(it, player.duration) }?.times(1000)
+            ?: track?.quality?.takeUnless { isLosslessMime(format.sampleMimeType) }
+                ?.let(STATED_KBPS::find)?.groupValues?.get(1)?.toIntOrNull()?.times(1000)
+    }
     return `in`.melo.data.audioQualityLabel(format.sampleMimeType, format.sampleRate.takeIf { it > 0 }, bitrate)
 }
+
+/** The add-on copy's bitrate: the one it states, or its size in the add-on cache over the track's length. */
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+private fun addonBitrate(context: android.content.Context, addon: `in`.melo.data.addons.ResolvedStream, durationMs: Long): Int? {
+    addon.format.kbps?.takeIf { it > 0 }?.let { return it * 1000 }
+    val length = runCatching {
+        androidx.media3.datasource.cache.ContentMetadata.getContentLength(
+            AddonAudioCache.cache(context).getContentMetadata(addon.stream.url),
+        )
+    }.getOrNull() ?: return null
+    return `in`.melo.data.fileBitrate(0, length, durationMs.takeIf { it > 0 } ?: ((addon.durationSec ?: 0) * 1000L))
+}
+
+private fun isLosslessMime(mime: String?): Boolean =
+    mime == androidx.media3.common.MimeTypes.AUDIO_FLAC || mime == androidx.media3.common.MimeTypes.AUDIO_ALAC ||
+        mime == androidx.media3.common.MimeTypes.AUDIO_RAW || mime == androidx.media3.common.MimeTypes.AUDIO_WAV
 private val STATED_KBPS = Regex("""(\d+) kbps""")
 internal fun togglePlayback(player: Player) {
     if (player.playerError != null) { player.prepare(); player.play() }

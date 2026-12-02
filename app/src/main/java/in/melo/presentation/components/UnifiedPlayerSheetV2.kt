@@ -130,6 +130,8 @@ fun UnifiedPlayerSheetV2(
     /** Extra room at the collapsed mini player's start and end, read as it changes: the folded tab bar's. */
     collapsedExtraStartPx: () -> Float = { 0f },
     collapsedExtraEndPx: () -> Float = { 0f },
+    /** How far the collapsed sheet still has to travel to [sheetCollapsedTargetY], read at layout. */
+    collapsedExtraYPx: () -> Float = { 0f },
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -333,6 +335,7 @@ fun UnifiedPlayerSheetV2(
         swipeDismissProgress = swipeDismissProgress,
         collapsedExtraStartPx = collapsedExtraStartPx,
         collapsedExtraEndPx = collapsedExtraEndPx,
+        collapsedExtraYPx = collapsedExtraYPx,
     )
     val currentBottomPadding = sheetVisualState.currentBottomPadding
     val baseBottomPadding = sheetVisualState.baseBottomPadding
@@ -661,14 +664,15 @@ fun UnifiedPlayerSheetV2(
                             // clip/background/shadow so that they are perfectly constrained to the miniplayer card bounds.
                             // During drag/animation, we measure at stable full-screen constraints to prevent jank.
                             .layout { measurable, constraints ->
+                                // Always the sheet's full width (the card's and both its margins),
+                                // collapsed too: the hidden full player kept composed under the mini
+                                // card is then not measured again each time the card's width moves
+                                // (the tab bar folding in and out). The mini player narrows itself to
+                                // the card inside.
                                 val targetContentHeightPx = containerHeight.roundToPx()
-                                val fraction = playerContentExpansionFraction.value
-                                val startPaddingPx = currentHorizontalPaddingStartPxProvider().toInt()
-                                val measureWidth = if (fraction > 0f) {
-                                    screenWidthPx.roundToInt()
-                                } else {
-                                    constraints.maxWidth
-                                }
+                                val startPaddingPx = currentHorizontalPaddingStartPxProvider().toInt().coerceAtLeast(0)
+                                val endPaddingPx = currentHorizontalPaddingEndPxProvider().toInt().coerceAtLeast(0)
+                                val measureWidth = constraints.maxWidth + startPaddingPx + endPaddingPx
                                 val placeable = measurable.measure(
                                     constraints.copy(
                                         minWidth = measureWidth,
@@ -678,8 +682,7 @@ fun UnifiedPlayerSheetV2(
                                     )
                                 )
                                 layout(constraints.maxWidth, constraints.maxHeight) {
-                                    val xOffset = if (fraction > 0f) -startPaddingPx else 0
-                                    placeable.placeRelative(xOffset, 0)
+                                    placeable.placeRelative(-startPaddingPx, 0)
                                 }
                             }
                             .miniPlayerDismissHorizontalGesture(

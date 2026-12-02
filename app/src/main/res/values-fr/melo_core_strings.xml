@@ -735,4 +735,6 @@
     <string name="unit_kb">Ko</string>
     <string name="unit_mb">Mo</string>
     <string name="unit_gb">Go</string>
+    <string name="settings_crash_reports_title">Envoyer les rapports de plantage</string>
+    <string name="settings_crash_reports_subtitle">Quand Melo plante ou qu’un titre échoue, envoie l’erreur, le modèle de l’appareil et les versions d’Android et de l’app à Firebase Crashlytics. Aucun détail de compte, titre, artiste ni recherche n’est envoyé.</string>
 </resources>

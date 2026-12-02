@@ -619,4 +619,16 @@
     <string name="settings_section_spoken_word">Podcast e audiolibri</string>
     <string name="settings_podcasts_subtitle">La loro scheda, il feed e la ricerca</string>
     <string name="settings_audiobooks_subtitle">Audiolibri LibriVox gratuiti, accanto ai podcast o nella loro scheda</string>
+    <string name="playback_skipped_untitled">questo brano</string>
+    <string name="playback_skipped_copyright_by">«%1$s» saltato: bloccato da una rivendicazione di copyright di %2$s</string>
+    <string name="playback_skipped_copyright">«%1$s» saltato: bloccato da una rivendicazione di copyright</string>
+    <string name="playback_skipped_region">«%1$s» saltato: non disponibile nel tuo paese</string>
+    <string name="playback_skipped_age">«%1$s» saltato: con limiti di età su YouTube</string>
+    <string name="playback_skipped_private">«%1$s» saltato: il video è privato</string>
+    <string name="playback_skipped_premium">«%1$s» saltato: richiede YouTube Music Premium</string>
+    <string name="playback_skipped_paid">«%1$s» saltato: contenuto a pagamento</string>
+    <string name="playback_skipped_removed">«%1$s» saltato: il canale è stato rimosso</string>
+    <string name="playback_skipped_not_found">«%1$s» saltato: non trovato su YouTube Music</string>
+    <string name="playback_skipped_unavailable">«%1$s» saltato: non disponibile su YouTube</string>
+    <string name="onboarding_consent_crash_reports">Le segnalazioni di arresti anomali vanno a Firebase Crashlytics per poterli correggere. Non contengono dati personali e puoi disattivarle in Impostazioni › Privacy.</string>
 </resources>
