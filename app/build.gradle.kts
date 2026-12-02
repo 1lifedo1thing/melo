@@ -206,7 +206,10 @@ dependencies {
     // AutoMix's beat and vocal models: onnxruntime-android 1.28.0 with libonnxruntime.so rebuilt from the
     // same tag holding only the operators those two models use (~25 MB less per ABI than the published
     // AAR). Its Java API and JNI library are the official ones. Rebuilt by native/onnxruntime/build.sh.
-    implementation(files("libs/onnxruntime-android-1.28.0-automix.aar"))
+    // A checkout without it, such as CI, builds against the published AAR of the same version.
+    val automixOnnx = file("libs/onnxruntime-android-1.28.0-automix.aar")
+    if (automixOnnx.exists()) implementation(files(automixOnnx))
+    else implementation("com.microsoft.onnxruntime:onnxruntime-android:1.28.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:2.3.20")
     testImplementation("org.json:json:20250517")
